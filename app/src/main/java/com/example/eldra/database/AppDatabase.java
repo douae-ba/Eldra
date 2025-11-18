@@ -1,0 +1,45 @@
+package com.example.eldra.database;
+
+import android.content.Context;
+import androidx.room.Database;
+import androidx.room.Room;
+import androidx.room.RoomDatabase;
+
+// 1. C'est ici qu'on "rassemble" toutes les classes créées précédemment
+@Database(entities = {
+        User.class,
+        RelationSoin.class,
+        Medicaments.class,
+        MedicamentPatient.class,
+        HistoriquePrise.class
+},
+        version = 1,
+        exportSchema = false)
+public abstract class AppDatabase extends RoomDatabase {
+
+    // 2. On liste les DAOs (les accès aux tables)
+    public abstract UserDAO userDao();
+     public abstract MedicamentsDAO medicamentDao();
+    public abstract RelationSoinDAO relationSoinDao();
+    public abstract MedicamentPatientDAO medicamentPatientDao();
+    public abstract HistoriquePriseDAO historiquePriseDao();
+
+
+
+    // 3. LE SINGLETON (Pour empêcher d'ouvrir la base 2 fois en même temps)
+    private static volatile AppDatabase INSTANCE;
+
+    public static AppDatabase getDatabase(final Context context) {
+        if (INSTANCE == null) {
+            synchronized (AppDatabase.class) {
+                if (INSTANCE == null) {
+                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
+                                    AppDatabase.class, "eldra_database_local") // Nom du fichier .db
+                            .fallbackToDestructiveMigration() // Si on change la structure, on efface tout (bien pour le dev)
+                            .build();
+                }
+            }
+        }
+        return INSTANCE;
+    }
+}
