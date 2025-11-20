@@ -1,9 +1,20 @@
-package com.example.eldra.database;
+package com.example.eldra.data;
 
 import android.content.Context;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+
+import com.example.eldra.data.datasource.room.HistoriquePriseDAO;
+import com.example.eldra.data.datasource.room.MedicamentPatientDAO;
+import com.example.eldra.data.datasource.room.MedicamentsDAO;
+import com.example.eldra.data.datasource.room.RelationSoinDAO;
+import com.example.eldra.data.datasource.room.UserDAO;
+import com.example.eldra.data.model.HistoriquePrise;
+import com.example.eldra.data.model.MedicamentPatient;
+import com.example.eldra.data.model.Medicaments;
+import com.example.eldra.data.model.RelationSoin;
+import com.example.eldra.data.model.User;
 
 // 1. C'est ici qu'on "rassemble" toutes les classes créées précédemment
 @Database(entities = {

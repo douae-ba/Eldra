@@ -47,6 +47,10 @@ dependencies {
 
     // Using a more recent version of core-ktx as an example
     implementation("androidx.core:core-ktx:1.13.1")
+    implementation(libs.legacy.support.v4)
+    implementation(libs.lifecycle.livedata.ktx)
+    implementation(libs.lifecycle.viewmodel.ktx)
+    implementation(libs.recyclerview)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

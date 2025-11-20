@@ -1,4 +1,4 @@
-package com.example.eldra.database;
+package com.example.eldra.data.model;
 
 import androidx.annotation.NonNull;
 import androidx.room.ColumnInfo;

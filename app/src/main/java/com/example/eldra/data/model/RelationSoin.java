@@ -1,11 +1,11 @@
-package com.example.eldra.database;
+package com.example.eldra.data.model;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 import androidx.room.ColumnInfo;
 import androidx.room.ForeignKey;
 
-    @Entity(tableName = "relation_soin",
+@Entity(tableName = "relation_soin",
             foreignKeys = {
                     // Si l'aidant est supprimé, la relation est supprimée (CASCADE)
                     @ForeignKey(entity = User.class,
