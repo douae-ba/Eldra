@@ -1,4 +1,4 @@
-package com.example.eldra.data;
+package com.example.eldra.data.datasource.room;
 
 import android.content.Context;
 import androidx.room.Database;

@@ -11,15 +11,28 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Eldra">
+
+        <!-- Launcher Activity (TEMP: ProfileActivity for development) -->
         <activity
-            android:name=".MainActivity"
-            android:exported="true">
+            android:name=".ui.viewmodel.profile.ProfileActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
 
+        <!-- Auth Flow -->
+        <activity android:name=".ui.viewmodel.auth.LoginActivity" android:exported="false" />
+        <activity android:name=".ui.viewmodel.auth.SignUpRoleActivity" android:exported="false" />
+        <activity android:name=".ui.viewmodel.auth.SignUpNameActivity" android:exported="false" />
+        <activity android:name=".ui.viewmodel.auth.SignUpContactActivity" android:exported="false" />
+        <activity android:name=".ui.viewmodel.auth.SignUpPasswordActivity" android:exported="false" />
+        <activity android:name=".ui.viewmodel.auth.SignUpSuccessActivity" android:exported="false" />
+
+        <!-- Dashboard (not active yet) -->
+        <activity android:name=".ui.viewmodel.auth.DashboardActivity" android:exported="false" />
+
+    </application>
 </manifest>

@@ -1,4 +1,7 @@
 package com.example.eldra.data.datasource.room;
 
-public class HistoriquePriseDAO {
+import androidx.room.Dao;
+
+@Dao
+public interface HistoriquePriseDAO {
 }

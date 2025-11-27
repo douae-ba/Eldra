@@ -1,4 +1,8 @@
 package com.example.eldra.data.datasource.room;
 
-public class UserDAO {
+import androidx.room.Dao;
+
+@Dao
+public interface UserDAO {
+    // Leave empty for now to avoid build errors
 }

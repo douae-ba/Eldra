@@ -1,4 +1,8 @@
 package com.example.eldra.data.datasource.room;
 
-public class MedicamentsDAO {
+import androidx.room.Dao;
+
+@Dao
+public interface MedicamentsDAO {
+    // Leave empty for now or add Room methods later
 }

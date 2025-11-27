@@ -5,4 +5,9 @@
     <color name="gray">#6c757d</color>
     <color name="bleu">#023e7d</color>
     <color name="bleu_bg">#8ecae6</color>
+
+    <color name="primary">#0064e0</color>
+    <color name="primary_dark">#004bb5</color>
+    <color name="secondary">#5c9c9c</color>
+
 </resources>

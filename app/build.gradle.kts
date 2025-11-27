@@ -7,7 +7,6 @@ plugins {
 android {
     namespace = "com.example.eldra"
     compileSdk = 36
-
     defaultConfig {
         applicationId = "com.example.eldra"
         minSdk = 24
@@ -62,4 +61,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+
+    implementation("com.airbnb.android:lottie:6.1.0")
 }
