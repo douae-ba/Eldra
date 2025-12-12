@@ -26,7 +26,7 @@ public class Medicaments {
     @ColumnInfo(name = "dosage")
     public String dosage;
 
-    public Medicaments(@NonNull String medicamentId, String nom, String imageUrl, String description, String dosage) {
+    public Medicaments(@NonNull long medicamentId, String nom, String imageUrl, String description, String dosage) {
         this.medicamentId = medicamentId;
         this.nom = nom;
         this.imageUrl = imageUrl;

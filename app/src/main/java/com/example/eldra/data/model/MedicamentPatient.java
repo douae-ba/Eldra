@@ -15,7 +15,7 @@ import androidx.room.ForeignKey;
                 // Lien vers le Médicament (Si le médicament disparait du catalogue, le traitement aussi)
                 @ForeignKey(entity = Medicaments.class,
                         parentColumns = "medicamentId",
-                        childColumns = "medicamentRefId",
+                        childColumns = "medicamentId",
                         onDelete = ForeignKey.CASCADE)
         })
 public class MedicamentPatient {
@@ -28,8 +28,8 @@ public class MedicamentPatient {
     public String patientId;
 
     // CLÉ 2 : Quel médicament ? (L'ID venant de la table Medicament)
-    @ColumnInfo(name = "medicamentRefId", index = true)
-    public long medicamentRefId;
+    @ColumnInfo(name = "medicamentId", index = true)
+    public long medicamentId;
 
     // Infos spécifiques au patient
     @ColumnInfo(name = "stock")
@@ -38,9 +38,9 @@ public class MedicamentPatient {
     @ColumnInfo(name = "heuresDePrise")
     public String heuresDePrise; // "Mes" heures (ex: "08:00, 20:00")
 
-    public MedicamentPatient(String patientId, long medicamentRefId, int stock, String heuresDePrise) {
+    public MedicamentPatient(String patientId, long medicamentId, int stock, String heuresDePrise) {
         this.patientId = patientId;
-        this.medicamentRefId = medicamentRefId;
+        this.medicamentId = medicamentId;
         this.stock = stock;
         this.heuresDePrise = heuresDePrise;
     }

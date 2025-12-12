@@ -2,17 +2,22 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/logo"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/Theme.Eldra">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.viewmodel.auth.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -20,6 +25,21 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".ui.viewmodel.auth.SignUpRoleActivity" />
+        <activity android:name=".ui.viewmodel.auth.DashboardActivity" />
+        <activity android:name=".ui.viewmodel.auth.SignUpContactActivity" />
+        <activity android:name=".ui.viewmodel.auth.SignUpNameActivity" />
+        <activity android:name=".ui.viewmodel.auth.SignUpPasswordActivity" />
+        <activity android:name=".ui.viewmodel.auth.SignUpSuccessActivity" />
+        <activity android:name=".ui.superviseur.PeopleCareActivity"/>
+
+        <service android:name=".notifications.Reminder"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+
     </application>
 
 </manifest>

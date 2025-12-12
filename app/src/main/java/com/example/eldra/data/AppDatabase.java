@@ -4,6 +4,7 @@ import android.content.Context;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.TypeConverters;
 
 import com.example.eldra.data.datasource.room.HistoriquePriseDAO;
 import com.example.eldra.data.datasource.room.MedicamentPatientDAO;
@@ -16,6 +17,9 @@ import com.example.eldra.data.model.Medicaments;
 import com.example.eldra.data.model.RelationSoin;
 import com.example.eldra.data.model.User;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 // 1. C'est ici qu'on "rassemble" toutes les classes créées précédemment
 @Database(entities = {
         User.class,
@@ -26,7 +30,11 @@ import com.example.eldra.data.model.User;
 },
         version = 1,
         exportSchema = false)
+@TypeConverters({Converters.class})
+
 public abstract class AppDatabase extends RoomDatabase {
+    public static final Executor databaseWriteExecutor = Executors.newSingleThreadExecutor();
+
 
     // 2. On liste les DAOs (les accès aux tables)
     public abstract UserDAO userDao();
@@ -53,4 +61,5 @@ public abstract class AppDatabase extends RoomDatabase {
         }
         return INSTANCE;
     }
+
 }

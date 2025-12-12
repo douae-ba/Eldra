@@ -3,6 +3,20 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="gray">#6c757d</color>
-    <color name="bleu">#023e7d</color>
+    <color name="bleu">#0064E0</color>
     <color name="bleu_bg">#8ecae6</color>
+    <color name="green">#008000</color>
+    <color name="primary_teal">#5c9c9c</color>
+    <color name="teal_dark">#4a7d7d</color>
+    <color name="primary_green">#b3dba3</color>
+    <color name="green_dark">#9bc58c</color>
+    <color name="lavender">#d0b1d3</color>
+    <color name="lavender_light">#e5d4e7</color>
+    <color name="warning_orange">#FF9800</color>
+    <color name="orange_alert">#F57C00</color>
+    <color name="gray_dark">#333333</color>
+    <color name="gray_light">#F5F5F5</color>
+    <color name="bleu_bg_light">#F0F8FF</color>
+    <color name="white_transparent_20">#33FFFFFF</color>
+    <color name="black_transparent_60">#99000000</color>
 </resources>

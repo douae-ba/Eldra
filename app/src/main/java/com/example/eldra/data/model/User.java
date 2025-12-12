@@ -47,4 +47,58 @@ public class User {
         this.password = password;
     }
 
+    public String getUserId() { return userId; }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+public String getFirstName() {
+        return firstName;
+    }
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+    public String getLastName() {
+        return lastName;
+    }
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getName() {
+        if (firstName != null && lastName != null) {
+            return firstName + " " + lastName;
+        } else if (firstName != null) {
+            return firstName;
+        } else if (lastName != null) {
+            return lastName;
+        } else {
+            return email != null ? email.split("@")[0] : "Utilisateur";
+        }
+    }
+
+    public void setName(String name) {
+        if (name != null && name.contains(" ")) {
+            String[] parts = name.split(" ", 2);
+            this.firstName = parts[0];
+            this.lastName = parts[1];
+        } else {
+            this.firstName = name;
+            this.lastName = "";
+        }
+    }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+
+
+
 }

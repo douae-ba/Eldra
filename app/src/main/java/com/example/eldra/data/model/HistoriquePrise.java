@@ -36,13 +36,23 @@ public class HistoriquePrise {
     @ColumnInfo(name = "statut")
     public String statut; // "PRIS", "SAUTE", "MANQUE"
 
+    @ColumnInfo(name = "snoozeCount")
+    public int snoozeCount; // Nombre de reports (0 à 4)
+
+    @ColumnInfo(name = "superviseurId")
+    public String superviseurId; //  notifier un aidant spécifique
+
+
+
     public HistoriquePrise(){}
-    public HistoriquePrise(long medicamentId, String patientId, long heurePrevue, long heureReelle, String statut){
+    public HistoriquePrise(long medicamentId, String patientId, long heurePrevue, long heureReelle, String statut ,int snoozeCount){
         this.medicamentId = medicamentId;
         this.patientId = patientId;
         this.heurePrevue = heurePrevue;
         this.heureReelle = heureReelle;
         this.statut = statut;
+        this.snoozeCount = snoozeCount;
+
 
     }
 }
