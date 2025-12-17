@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- TITRE EN HAUT                                              -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+
+    <TextView
+        android:id="@+id/tv_title_medications"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:text="Mes Médicaments"
+        android:textColor="@color/primary_teal"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- RECYCLERVIEW POUR LA LISTE DES MÉDICAMENTS                 -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_medications"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="80dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_title_medications"
+        tools:listitem="@layout/item_medication_card" />
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- MESSAGE "AUCUN MÉDICAMENT" (caché par défaut)              -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+
+    <LinearLayout
+        android:id="@+id/tv_no_medications"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Icône de médicament (semi-transparente) -->
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:alpha="0.3"
+            android:contentDescription="Aucun médicament"
+            android:src="@drawable/ic_medications"
+            app:tint="@color/text_secondary" />
+
+        <!-- Texte "Aucun médicament" -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Aucun médicament pour aujourd'hui"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- BOUTON FLOTTANT POUR AJOUTER UN MÉDICAMENT                 -->
+    <!-- Visible seulement pour SUPERVISOR                          -->
+    <!-- Sera implémenté par votre collègue                         -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add_medication"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:contentDescription="Ajouter un médicament"
+        android:src="@android:drawable/ic_input_add"
+        android:visibility="gone"
+        app:backgroundTint="@color/primary_teal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:tint="@color/white" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

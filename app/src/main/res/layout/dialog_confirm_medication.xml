@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@android:color/white">
+
+    <!-- Titre du dialog -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Confirmer la prise du médicament"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary_teal"
+        android:layout_gravity="center_horizontal" />
+
+    <!-- Image du médicament (réduite) -->
+    <ImageView
+        android:id="@+id/iv_dialog_medication_image"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="16dp"
+        android:layout_gravity="center_horizontal"
+        android:scaleType="centerCrop"
+        android:contentDescription="Image du médicament"
+        tools:src="@drawable/logo" />
+
+    <!-- Question de confirmation -->
+    <TextView
+        android:id="@+id/tv_dialog_question"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_gravity="center_horizontal"
+        android:textSize="16sp"
+        android:textColor="@color/text_primary"
+        android:gravity="center"
+        tools:text="Avez-vous pris Doliprane 500mg ?" />
+
+    <!-- Information sur la décrémentation -->
+    <TextView
+        android:id="@+id/tv_dialog_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_gravity="center_horizontal"
+        android:textSize="14sp"
+        android:textColor="@color/text_secondary"
+        android:gravity="center"
+        android:text="Cela réduira votre stock de 1 comprimé." />
+
+    <!-- Boutons d'action -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <!-- Bouton Confirmer -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_confirm_yes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="✓ Oui, je l'ai pris"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/primary_green"
+            android:textAllCaps="false"
+            app:cornerRadius="12dp"
+            app:iconGravity="textStart"
+            app:iconTint="@color/white" />
+
+        <!-- Bouton Annuler -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_confirm_cancel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="✕ Annuler"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/primary_purple"
+            android:textAllCaps="false"
+            app:cornerRadius="12dp"
+            app:iconGravity="textStart"
+            app:iconTint="@color/white" />
+
+    </LinearLayout>
+
+</LinearLayout>

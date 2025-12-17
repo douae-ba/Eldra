@@ -1,123 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView  xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_margin="12dp"
     app:cardCornerRadius="16dp"
     app:cardElevation="4dp"
-    android:layout_margin="8dp">
+    app:cardBackgroundColor="@color/card_background"
+    android:clickable="true"
+    android:focusable="true">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:padding="16dp">
 
+        <!-- Image du médicament -->
         <ImageView
-            android:id="@+id/imageMed"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:src="@drawable/logo"
-            android:scaleType="centerCrop"/>
-        <LinearLayout
-            android:layout_width="0dp"
+            android:id="@+id/iv_medication_image"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:scaleType="centerCrop"
+            android:background="@color/background_light"
+            android:contentDescription="Image du médicament"
+            tools:src="@drawable/logo" />
+
+        <!-- Nom du médicament et dosage -->
+        <TextView
+            android:id="@+id/tv_medication_name"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="16dp"
-            android:orientation="vertical">
+            android:layout_marginTop="12dp"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            tools:text="Doliprane 500mg" />
+
+        <!-- Fréquence avec icône horloge -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/horloge"
+                android:contentDescription="Icône fréquence"
+                app:tint="@color/text_secondary" />
 
             <TextView
-                android:id="@+id/nameMed"
-                android:layout_width="match_parent"
+                android:id="@+id/tv_medication_frequency"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_margin="22dp"
-                android:textSize="24sp"
-                android:textColor="@color/black"
-                android:text="Nom du médicament" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp"
-                android:layout_gravity="center_horizontal">
-
-                <ImageView
-                    android:id="@+id/horloge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    tools:srcCompat="@drawable/horloge"/>
-
-                <TextView
-                    android:id="@+id/dose"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:textColor="@color/gray"
-                    android:text="dose par jour "
-                    android:textSize="16sp"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="12dp">
-
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/time"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="08:00"
-                        android:paddingVertical="4dp"
-                        android:paddingHorizontal="4dp"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:background="@color/bleu_bg"
-                        android:textColor="@color/bleu"
-
-
-                        />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="end">
-
-                    <ImageButton
-                        android:id="@+id/btnEdit"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        tools:srcCompat="@drawable/edit"
-                        android:background="?attr/selectableItemBackground" />
-
-                    <ImageButton
-                        android:id="@+id/imageButton4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        tools:srcCompat="@tools:sample/avatars" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/textView11"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="TextView" />
-
+                android:layout_marginStart="6dp"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary"
+                tools:text="2 fois par jour" />
         </LinearLayout>
+
+        <!-- Heures de prise (badges ajoutés dynamiquement) -->
+        <LinearLayout
+            android:id="@+id/layout_dose_times"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+            <!-- Les badges seront ajoutés par Java -->
+        </LinearLayout>
+
+        <!-- Stock avec couleur conditionnelle -->
+        <TextView
+            android:id="@+id/tv_medication_stock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:text="Stock : 30 comprimés (15 jours restants)" />
+
+        <!-- Bouton "J'ai pris ce médicament" -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_take_medication"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="✓ J'ai pris ce médicament"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/primary_green"
+            android:textAllCaps="false"
+            app:cornerRadius="12dp"
+            app:iconGravity="textStart"
+            app:iconTint="@color/white" />
 
     </LinearLayout>
 
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

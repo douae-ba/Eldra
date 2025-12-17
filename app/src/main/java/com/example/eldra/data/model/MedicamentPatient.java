@@ -3,21 +3,8 @@ package com.example.eldra.data.model;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 import androidx.room.ColumnInfo;
-import androidx.room.ForeignKey;
 
-@Entity(tableName = "medicament_patient",
-        foreignKeys = {
-                // Lien vers le Patient (Si le patient est supprimé, son traitement aussi)
-                @ForeignKey(entity = User.class,
-                        parentColumns = "userId",
-                        childColumns = "patientId",
-                        onDelete = ForeignKey.CASCADE),
-                // Lien vers le Médicament (Si le médicament disparait du catalogue, le traitement aussi)
-                @ForeignKey(entity = Medicaments.class,
-                        parentColumns = "medicamentId",
-                        childColumns = "medicamentRefId",
-                        onDelete = ForeignKey.CASCADE)
-        })
+@Entity(tableName = "medicament_patient")
 public class MedicamentPatient {
 
     @PrimaryKey(autoGenerate = true)

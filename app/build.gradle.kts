@@ -33,10 +33,17 @@ android {
 }
 
 dependencies {
+    // Pour les coroutines (si pas déjà présent)
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
+
+    // Firebase
     implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
+    // Firebase Cloud Messaging pour les notifications
+    implementation("com.google.firebase:firebase-messaging")
 
     // It's good practice to use the version catalog you've defined
     implementation(libs.appcompat)
@@ -50,10 +57,7 @@ dependencies {
     implementation(libs.lifecycle.livedata.ktx)
     implementation(libs.lifecycle.viewmodel.ktx)
     implementation(libs.recyclerview)
-
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.ext.junit)
-    androidTestImplementation(libs.espresso.core)
+    
     val roomVersion = "2.6.1"
     implementation("androidx.room:room-runtime:$roomVersion")
     annotationProcessor("androidx.room:room-compiler:$roomVersion")
@@ -63,4 +67,12 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
 
     implementation("com.airbnb.android:lottie:6.1.0")
+
+    // Glide pour charger les images depuis des URLs
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
+
+    // WorkManager pour les tâches en arrière-plan
+    implementation("androidx.work:work-runtime:2.9.0")
+
 }

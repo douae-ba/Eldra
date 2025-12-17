@@ -23,7 +23,7 @@ public class User {
     @ColumnInfo(name = "email")
     public String email;
 
-    // Rôle : "ROLE_PATIENT" ou "ROLE_AIDANT"
+    // Rôle : "CARE_RECIPIENT" ou "SUPERVISOR"
     @ColumnInfo(name = "role")
     public String role;
 

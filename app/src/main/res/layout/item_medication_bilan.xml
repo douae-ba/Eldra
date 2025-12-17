@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    android:background="@color/card_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Nom du médicament -->
+        <TextView
+            android:id="@+id/tv_medication_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Aspirin 100mg"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"/>
+
+        <!-- Texte "Taken:" -->
+        <TextView
+            android:id="@+id/tv_taken_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pris:"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Barre de progression -->
+        <ProgressBar
+            android:id="@+id/pb_compliance"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp"
+            android:progressTint="@color/bleu"
+            android:progressBackgroundTint="@color/background_light"
+            android:max="100"
+            android:progress="75"/>
+
+        <!-- Statistiques et pourcentage -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Nombre de prises (ex: 3 / 4) -->
+            <TextView
+                android:id="@+id/tv_taken_count"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="3 / 4"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary"/>
+
+            <!-- Pourcentage de compliance -->
+            <TextView
+                android:id="@+id/tv_compliance_percentage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="75% compliance"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_orange"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

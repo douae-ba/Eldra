@@ -2,6 +2,19 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permissions nécessaires -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Permissions pour les notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Permission pour WorkManager en arrière-plan -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,9 +25,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Eldra">
 
-        <!-- Launcher Activity (TEMP: ProfileActivity for development) -->
+        <!-- ============================================ -->
+        <!-- ACTIVITÉ DE DÉMARRAGE : LoginActivity -->
+        <!-- ============================================ -->
         <activity
-            android:name=".ui.viewmodel.profile.ProfileActivity"
+            android:name=".ui.viewmodel.auth.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -23,16 +38,78 @@
             </intent-filter>
         </activity>
 
-        <!-- Auth Flow -->
-        <activity android:name=".ui.viewmodel.auth.LoginActivity" android:exported="false" />
-        <activity android:name=".ui.viewmodel.auth.SignUpRoleActivity" android:exported="false" />
-        <activity android:name=".ui.viewmodel.auth.SignUpNameActivity" android:exported="false" />
-        <activity android:name=".ui.viewmodel.auth.SignUpContactActivity" android:exported="false" />
-        <activity android:name=".ui.viewmodel.auth.SignUpPasswordActivity" android:exported="false" />
-        <activity android:name=".ui.viewmodel.auth.SignUpSuccessActivity" android:exported="false" />
+        <!-- ============================================ -->
+        <!-- ACTIVITÉ PRINCIPALE : MainActivity -->
+        <!-- (Avec navigation bottom) -->
+        <!-- ============================================ -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
-        <!-- Dashboard (not active yet) -->
-        <activity android:name=".ui.viewmodel.auth.DashboardActivity" android:exported="false" />
+        <!-- ============================================ -->
+        <!-- FLUX D'INSCRIPTION (SignUp) -->
+        <!-- ============================================ -->
+        <activity
+            android:name=".ui.viewmodel.auth.SignUpRoleActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.viewmodel.auth.SignUpNameActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.viewmodel.auth.SignUpContactActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.viewmodel.auth.SignUpPasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.viewmodel.auth.SignUpSuccessActivity"
+            android:exported="false" />
+
+        <!-- ============================================ -->
+        <!-- AUTRES ACTIVITÉS -->
+        <!-- ============================================ -->
+
+        <!-- Profil (ancienne version - peut être supprimée plus tard) -->
+        <activity
+            android:name=".ui.viewmodel.profile.ProfileActivity"
+            android:exported="false" />
+
+        <!-- Dashboard (ancienne version - sera remplacée par MainActivity) -->
+        <activity
+            android:name=".ui.viewmodel.auth.DashboardActivity"
+            android:exported="false" />
+        <!-- Activity de test pour le bilan de médicaments -->
+        <activity
+            android:name=".ui.test.TestBilanActivity"
+            android:label="Test Bilan"
+            android:theme="@style/Theme.Eldra"
+            android:exported="true" />
+        <!-- Service Firebase Messaging -->
+        <service
+            android:name=".util.MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Métadonnées pour les notifications -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notifications" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/primary_purple" />
 
     </application>
+
 </manifest>

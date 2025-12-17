@@ -3,8 +3,14 @@ package com.example.eldra.ui.viewmodel.auth;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.example.eldra.MainActivity;
+import com.example.eldra.data.AppDatabase;
+import com.example.eldra.util.SessionManager;
+import com.example.eldra.data.model.User;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -21,7 +27,7 @@ public class LoginActivity extends AppCompatActivity {
     private AuthRepository repo;
     private FirebaseAuth firebaseAuth;
     private boolean resendMode = false;
-
+    private SessionManager sessionManager;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,6 +35,7 @@ public class LoginActivity extends AppCompatActivity {
 
         repo = new AuthRepository();
         firebaseAuth = FirebaseAuth.getInstance();
+        sessionManager = new SessionManager(this);
 
         TextInputEditText etEmail = findViewById(R.id.etEmail);
         TextInputEditText etPassword = findViewById(R.id.etPassword);
@@ -114,9 +121,53 @@ public class LoginActivity extends AppCompatActivity {
         if (!PermissionHelper.hasLocationPermission(this)) {
             PermissionHelper.requestLocationPermission(this);
         }
-        Intent i = new Intent(this, DashboardActivity.class);
-        i.putExtra("ROLE", role);
-        startActivity(i);
-        finish();
+
+        // Récupérer le nom complet depuis Firebase
+        FirebaseUser firebaseUser = firebaseAuth.getCurrentUser();
+        if (firebaseUser != null) {
+            repo.getUserProfile(firebaseUser.getUid()).addOnSuccessListener(doc -> {
+                String firstName = doc.getString("firstName");
+                String lastName = doc.getString("lastName");
+                String email = doc.getString("email");
+                String fullName = firstName + " " + lastName;
+
+                // ✅ NOUVEAU : Sauvegarder l'utilisateur dans Room
+                sauvegarderUtilisateurDansRoom(firebaseUser.getUid(), firstName, lastName, email, role);
+
+                // Sauvegarder la session
+                sessionManager.createLoginSession(firebaseUser.getUid(), role, fullName);
+
+                // Aller vers MainActivity
+                Intent i = new Intent(this, MainActivity.class);
+                startActivity(i);
+                finish();
+            });
+        }
+
+    }
+    /**
+     * Sauvegarder l'utilisateur dans Room (base SQLite locale)
+     * Nécessaire pour que les Foreign Keys fonctionnent
+     */
+    private void sauvegarderUtilisateurDansRoom(String userId, String firstName,
+                                                String lastName, String email, String role) {
+        // Créer l'objet User pour Room
+        User user = new User();
+        user.userId = userId;
+        user.firstName = firstName;
+        user.lastName = lastName;
+        user.email = email;
+        user.role = role;
+
+        // Sauvegarder dans Room (thread background obligatoire)
+        new Thread(() -> {
+            try {
+                AppDatabase db = AppDatabase.getDatabase(getApplicationContext());
+                db.userDao().insert(user);
+                Log.d("LoginActivity", "👤 Utilisateur sauvegardé dans Room: " + userId);
+            } catch (Exception e) {
+                Log.e("LoginActivity", "❌ Erreur sauvegarde User dans Room", e);
+            }
+        }).start();
     }
 }

@@ -1,4 +1,4 @@
-package com.example.eldra.data.datasource.room;
+package com.example.eldra.data;
 
 import android.content.Context;
 import androidx.room.Database;
@@ -24,7 +24,7 @@ import com.example.eldra.data.model.User;
         MedicamentPatient.class,
         HistoriquePrise.class
 },
-        version = 1,
+        version = 2,
         exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 

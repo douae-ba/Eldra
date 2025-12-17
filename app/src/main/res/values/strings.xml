@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">Eldra</string>
+    <!-- Navigation Bottom -->
+    <string name="nav_medications">Médicaments</string>
+    <string name="nav_people">Personnes</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Titres des fragments -->
+    <string name="title_my_medications">Mes Médicaments</string>
+    <string name="title_my_people">Mes Personnes</string>
+    <string name="title_my_profile">Mon Profil</string>
+
+    <string name="people_i_care_for">People I Care For</string>
+    <string name="no_people_message">No people added yet.\nTap + to add someone.</string>
+    <string name="add_person_to_care_for">+ Add Person to Care For</string>
+    <string name="add_person_dialog_title">Add Person to Care For</string>
+    <string name="person_user_id">Person\'s User ID</string>
+    <string name="enter_user_id_hint">Enter their user ID</string>
+    <string name="relationship">Relationship</string>
+    <string name="select_relationship">Select relationship</string>
+    <string name="notification_text">They will receive a notification to accept your care request.</string>
+    <string name="send_request">Send Request</string>
+    <string name="pending_acceptance">Pending acceptance</string>
+    <string name="myself">Myself</string>
 </resources>

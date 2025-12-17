@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/background_light">
+
+    <!-- Titre -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🧪 Test Bilan de Médicaments"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary_purple"
+        android:gravity="center"
+        android:layout_marginBottom="32dp"/>
+
+    <!-- Card pour les informations -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Instructions :"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1. Entrez l'ID du patient (supervisé)\n2. Cliquez sur 'Afficher le Bilan'\n3. Le pop-up s'affichera avec les données"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary"
+                android:lineSpacingExtra="4dp"/>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Champ pour l'ID du patient -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="ID du Patient"
+        android:layout_marginBottom="16dp"
+        app:boxStrokeColor="@color/primary_teal"
+        app:hintTextColor="@color/primary_teal">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_patient_id"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:textSize="16sp"/>
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Champ pour le nom du patient (optionnel) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nom du Patient (optionnel)"
+        android:layout_marginBottom="24dp"
+        app:boxStrokeColor="@color/primary_teal"
+        app:hintTextColor="@color/primary_teal">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_patient_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textPersonName"
+            android:textSize="16sp"/>
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Bouton pour afficher le bilan -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_show_bilan"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="📊 Afficher le Bilan"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:background="@drawable/button_primary"
+        android:elevation="4dp"/>
+
+    <!-- Bouton pour charger un patient de test -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_load_test_patient"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Charger un patient de test"
+        android:textSize="14sp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/primary_green"
+        android:textColor="@color/white"/>
+
+    <!-- Informations de debug -->
+    <TextView
+        android:id="@+id/tv_debug_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:padding="16dp"
+        android:textSize="12sp"
+        android:textColor="@color/text_secondary"
+        android:background="@color/background_light"
+        android:visibility="gone"/>
+
+</LinearLayout>

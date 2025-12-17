@@ -2,9 +2,28 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
     <color name="gray">#6c757d</color>
     <color name="bleu">#023e7d</color>
     <color name="bleu_bg">#8ecae6</color>
+
+    <!-- Couleurs de votre cahier des charges -->
+    <color name="primary_teal">#71adb2</color>
+    <color name="primary_purple">#d2b1d7</color>
+    <color name="primary_green">#b9dfb8</color>
+
+    <!-- Couleurs pour la navigation -->
+    <color name="nav_selected">#71adb2</color>
+    <color name="nav_unselected">#9E9E9E</color>
+
+    <!-- Couleurs de fond -->
+    <color name="background_light">#F5F5F5</color>
+    <color name="card_background">#FFFFFF</color>
+
+    <!-- Couleurs de texte -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_orange">#eeb829</color>
 
     <color name="primary">#0064e0</color>
     <color name="primary_dark">#004bb5</color>
