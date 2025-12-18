@@ -50,30 +50,29 @@ public class UserRepository {
         return userDAO.getUserById(id);
     }
 
+    // Dans UserRepository
     public void getUserById(String userId, OnCompleteListener<User> listener) {
-        // D'abord essayer de récupérer depuis Room (cache)
-        if (userDAO != null) {
-            new Thread(() -> {
-                User cachedUser = userDAO.getUserById(userId);
-                if (cachedUser != null) {
-                    // Retourner immédiatement depuis le cache
-                    Log.d(TAG, "Utilisateur récupéré depuis Room: " + userId);
-                    new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-                        listener.onSuccess(cachedUser);
-                    });
-
-                    // Rafraîchir depuis Firestore en arrière-plan
-                    refreshFromFirestore(userId);
-                    return;
-                }
-
-                // Si pas dans cache, chercher dans Firestore
-                fetchFromFirestore(userId, listener);
-            }).start();
-        } else {
-            // Si Room non disponible, utiliser seulement Firestore
-            fetchFromFirestore(userId, listener);
+        if (userId == null || userId.isEmpty()) {
+            listener.onFailure(new Exception("User ID is null or empty"));
+            return;
         }
+
+        firestore.collection("users")
+                .document(userId)
+                .get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+                        User user = documentSnapshot.toObject(User.class);
+                        if (user != null) {
+                            user.setUserId(documentSnapshot.getId());
+                        }
+                        listener.onSuccess(user);
+                    } else {
+                        Log.w("UserRepository", "User not found for ID: " + userId);
+                        listener.onSuccess(null); // Pas d'utilisateur trouvé
+                    }
+                })
+                .addOnFailureListener(listener::onFailure);
     }
 
     // Synchroniser depuis Firebase vers Room

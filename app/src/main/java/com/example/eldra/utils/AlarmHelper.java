@@ -12,7 +12,7 @@ import com.example.eldra.ui.patient.RappelMedicamentActivity;
 public class AlarmHelper {
 
     // Méthode pour programmer une alarme
-    public static void schedule(Context context, long medicamentId, String patientId, long timeMillis) {
+    public static void schedule(Context context, String medicamentId, String patientId, long timeMillis) {
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
 
         // Vérifier si l'app peut programmer des alarmes exactes (Android 12+)
@@ -39,7 +39,7 @@ public class AlarmHelper {
         // PendingIntent qui sera déclenché par l’alarme
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,
-                (int) medicamentId, // identifiant unique par médicament
+                Integer.parseInt(medicamentId), // identifiant unique par médicament
                 intent,
                 flags
         );

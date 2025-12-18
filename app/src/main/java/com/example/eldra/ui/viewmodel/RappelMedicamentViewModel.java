@@ -39,7 +39,7 @@ public class RappelMedicamentViewModel extends AndroidViewModel {
     }
 
     // 1️⃣ Récupérer les heures depuis Firebase et programmer les alarmes
-    public void syncMedicationsFromFirebase(String patientId, long medicamentId) {
+    public void syncMedicationsFromFirebase(String patientId, String medicamentId) {
         FirebaseFirestore firestore = FirebaseFirestore.getInstance();
         firestore.collection("medication_patient")
                 .document(String.valueOf(medicamentId))
@@ -56,7 +56,7 @@ public class RappelMedicamentViewModel extends AndroidViewModel {
     }
 
     //Récupérer les données du médicaments
-    public void getMedicament(long medicamentId) {
+    public void getMedicament(String medicamentId) {
         FirebaseFirestore firestore=FirebaseFirestore.getInstance();
         firestore.collection("Medicaments")
                 .document(String.valueOf(medicamentId))
@@ -84,7 +84,7 @@ public class RappelMedicamentViewModel extends AndroidViewModel {
     }
 
     // 2️⃣ Enregistrer un choix dans l’historique
-    public void saveHistorique(long medicamentId, String patientId, long heurePrevue,
+    public void saveHistorique(String medicamentId, String patientId, long heurePrevue,
                                String statut, int snoozeCount) {
         long heureReelle = System.currentTimeMillis();
         HistoriquePrise prise = new HistoriquePrise(
@@ -113,7 +113,7 @@ public class RappelMedicamentViewModel extends AndroidViewModel {
     }
 
 
-    public void handleMedicamentAction(long medicamentId, String patientId, long heurePrevue, String action) {
+    public void handleMedicamentAction(String medicamentId, String patientId, long heurePrevue, String action) {
         Executors.newSingleThreadExecutor().execute(() -> {
 
             // Récupérer l'entrée existante pour ce medicament + patient + heure

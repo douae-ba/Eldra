@@ -162,11 +162,11 @@ public class RelationSoinRepository {
 
     // Récupérer les personnes dont l'aidant s'occupe (Firestore)
     public Query getSupervisedPeople(String aidantId) {
-        return firestore.collection("relation_soin")
-                .whereEqualTo("aidantId", aidantId)
-                .whereEqualTo("statut", "accepted")
-                .orderBy("updatedAt", Query.Direction.DESCENDING);
+        return FirebaseFirestore.getInstance()
+                .collection("relation_soin")
+                .whereEqualTo("aidantId", aidantId);
     }
+
 
 
 

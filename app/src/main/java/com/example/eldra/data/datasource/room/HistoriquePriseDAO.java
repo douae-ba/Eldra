@@ -28,7 +28,7 @@ public interface HistoriquePriseDAO {
 
 
     @Query("SELECT * FROM historique_prise WHERE medicamentId = :medicamentId AND patientId = :patientId AND heurePrevue = :heurePrevue LIMIT 1")
-    HistoriquePrise getPrise(long medicamentId, String patientId, long heurePrevue);
+    HistoriquePrise getPrise(String medicamentId, String patientId, long heurePrevue);
 
 
 }

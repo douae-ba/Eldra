@@ -4,8 +4,14 @@
 
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
 
-
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <application
         android:allowBackup="true"
@@ -16,15 +22,16 @@
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
         android:theme="@style/Theme.Eldra">
+
         <activity
             android:name=".ui.viewmodel.auth.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity android:name=".ui.viewmodel.auth.SignUpRoleActivity" />
         <activity android:name=".ui.viewmodel.auth.DashboardActivity" />
         <activity android:name=".ui.viewmodel.auth.SignUpContactActivity" />
@@ -32,9 +39,28 @@
         <activity android:name=".ui.viewmodel.auth.SignUpPasswordActivity" />
         <activity android:name=".ui.viewmodel.auth.SignUpSuccessActivity" />
         <activity android:name=".ui.superviseur.PeopleCareActivity"/>
+        <activity android:name=".ui.superviseur.MedicationActivity"/>
 
-        <service android:name=".notifications.Reminder"
-            android:exported="false">
+        <activity
+            android:name=".ui.superviseur.AddMedicationDialogActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Eldra.Dialog"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.superviseur.CaptureActivityPortrait"
+            android:stateNotNeeded="true"
+            android:theme="@style/zxing_CaptureTheme"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <activity
+            android:name=".ui.superviseur.BarcodeScannerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Eldra.Fullscreen" />
+
+        <service
+            android:name=".notifications.Reminder"
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT"/>
             </intent-filter>

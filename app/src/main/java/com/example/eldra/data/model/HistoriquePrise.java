@@ -22,7 +22,7 @@ public class HistoriquePrise {
     public long priseId; // Clé auto-générée
 
     @ColumnInfo(name = "medicamentId", index = true)
-    public long medicamentId;
+    public String medicamentId;
 
     @ColumnInfo(name = "patientId", index = true)
     public String patientId;
@@ -45,7 +45,7 @@ public class HistoriquePrise {
 
 
     public HistoriquePrise(){}
-    public HistoriquePrise(long medicamentId, String patientId, long heurePrevue, long heureReelle, String statut ,int snoozeCount){
+    public HistoriquePrise(String medicamentId, String patientId, long heurePrevue, long heureReelle, String statut ,int snoozeCount){
         this.medicamentId = medicamentId;
         this.patientId = patientId;
         this.heurePrevue = heurePrevue;

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Style de base -->
+    <style name="Base.Theme.Eldra" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Personnalisation commune -->
+        <item name="colorPrimary">@color/bleu</item>
+        <item name="colorOnPrimary">@color/white</item>
+    </style>
+
+    <!-- Thème principal -->
+    <style name="Theme.Eldra" parent="Base.Theme.Eldra" />
+
+    <!-- Style pour le dialog -->
+    <style name="Theme.Eldra.Dialog" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="android:windowMinWidthMajor">95%</item>
+        <item name="android:windowMinWidthMinor">95%</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <!-- Style pour l'activité fullscreen du scanner -->
+    <style name="Theme.Eldra.Fullscreen" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+</resources>

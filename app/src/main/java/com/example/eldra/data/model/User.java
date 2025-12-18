@@ -5,6 +5,8 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import com.google.firebase.firestore.Exclude;
+
 @Entity(tableName = "users")
 public class User {
 
@@ -27,6 +29,7 @@ public class User {
     @ColumnInfo(name = "role")
     public String role;
 
+    @Exclude
     @ColumnInfo(name = "password")
     public String password;
 

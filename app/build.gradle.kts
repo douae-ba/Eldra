@@ -42,10 +42,7 @@ dependencies {
 
     implementation("com.airbnb.android:lottie:6.4.1")
 
-    implementation("com.squareup.retrofit2:retrofit:2.9.0")
-    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-    implementation("com.squareup.okhttp3:logging-interceptor:4.9.0")
-    implementation("com.google.firebase:firebase-firestore:24.0.0")
+
 
 
     // It's good practice to use the version catalog you've defined
@@ -67,6 +64,8 @@ dependencies {
     implementation("com.github.bumptech.glide:glide:4.16.0")
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
 
+    implementation("com.squareup.picasso:picasso:2.8")
+
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
@@ -84,6 +83,31 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+
+    // ML Kit pour le scan de code-barres
+    implementation("com.google.mlkit:barcode-scanning:17.2.0")
+
+    // CameraX
+    implementation("androidx.camera:camera-core:1.3.0")
+    implementation("androidx.camera:camera-camera2:1.3.0")
+    implementation("androidx.camera:camera-lifecycle:1.3.0")
+    implementation("androidx.camera:camera-view:1.3.0")
+
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.9.0")
+    implementation("com.google.firebase:firebase-firestore:24.0.0")
+    // Material Components
+    implementation("com.google.android.material:material:1.9.0")
+
+    // ZXing pour le scan de codes-barres
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
+    implementation("com.google.zxing:core:3.5.1")
+// OkHttp pour les requêtes HTTP
+    implementation("com.squareup.okhttp3:okhttp:4.11.0")
+
+    implementation("com.google.firebase:firebase-storage:20.3.0")
+    implementation("com.google.firebase:firebase-firestore:24.10.0")
 
 
 

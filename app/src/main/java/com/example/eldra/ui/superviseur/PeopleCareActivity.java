@@ -110,8 +110,23 @@ public class PeopleCareActivity extends AppCompatActivity {
         adapter.setOnPersonClickListener(new PeopleAdapter.OnPersonClickListener() {
             @Override
             public void onPersonClick(PeopleCareItem person) {
-                handlePersonClick(person);
+                if (!"pending".equals(person.status)) {
+                    Intent intent = new Intent(PeopleCareActivity.this, MedicationActivity.class);
+
+                    // Passe l'ID, le nom et la relation du patient
+                    intent.putExtra("patientId", person.userId);
+                    intent.putExtra("patientName", person.name);
+                    intent.putExtra("patientRelation", person.relationship);
+
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(PeopleCareActivity.this,
+                            person.name + " est en attente de validation.",
+                            Toast.LENGTH_SHORT).show();
+                }
             }
+
+
 
             @Override
             public void onAcceptClick(PeopleCareItem person) {

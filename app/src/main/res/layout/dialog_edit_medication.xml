@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="0dp">
+
+        <!-- Header avec nom du patient et bouton fermer -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/gray_light"
+            android:padding="16dp">
+
+            <ImageButton
+                android:id="@+id/btnCloseDialog"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close"
+                app:tint="@color/black" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/tvPatientNameDialog"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Margaret Smith"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPatientRelationDialog"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mother"
+                    android:textColor="@color/gray"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+        <!-- Contenu du formulaire -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Titre -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Edit Medication"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginBottom="20dp"
+                android:gravity="center"/>
+
+            <!-- Nom du médicament (lecture seule) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Medication Name"
+                android:textSize="13sp"
+                android:textColor="@color/gray"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/tvMedicationName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Aspirin 100mg"
+                android:textSize="15sp"
+                android:textColor="@color/black"
+                android:background="@drawable/edittext_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- URL de l'image (optionnel) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Medication Image URL (optional)"
+                android:textSize="13sp"
+                android:textColor="@color/gray"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/etImageUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="https://images.unsplash.com/photo-1632024..."
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gray"
+                android:background="@drawable/edittext_bg"
+                android:padding="12dp"
+                android:inputType="textUri"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Quantité totale -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Total Quantity (pills)"
+                android:textSize="13sp"
+                android:textColor="@color/gray"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/etStock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="30"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gray"
+                android:background="@drawable/edittext_bg"
+                android:padding="12dp"
+                android:inputType="number"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Dose par prise -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pills per Dose"
+                android:textSize="13sp"
+                android:textColor="@color/gray"
+                android:layout_marginBottom="4dp"/>
+
+            <EditText
+                android:id="@+id/etPillsPerDose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="1"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gray"
+                android:background="@drawable/edittext_bg"
+                android:padding="12dp"
+                android:inputType="number"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Nombre de prises par jour -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="How many times per day?"
+                android:textSize="13sp"
+                android:textColor="@color/gray"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerFrequency"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Heures de notification -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Notification Times"
+                android:textSize="13sp"
+                android:textColor="@color/gray"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Container pour les heures -->
+            <LinearLayout
+                android:id="@+id/containerNotificationTimes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="24dp">
+
+                <!-- Les heures seront ajoutées dynamiquement ici -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <EditText
+                        android:id="@+id/etTime1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="08:00"
+                        android:textSize="14sp"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/gray"
+                        android:background="@drawable/edittext_bg"
+                        android:padding="12dp"
+                        android:inputType="time"
+                        android:focusable="false"
+                        android:clickable="true"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Time 1"
+                        android:textSize="12sp"
+                        android:textColor="@color/gray"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="8dp"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <EditText
+                        android:id="@+id/etTime2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="20:00"
+                        android:textSize="14sp"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/gray"
+                        android:background="@drawable/edittext_bg"
+                        android:padding="12dp"
+                        android:inputType="time"
+                        android:focusable="false"
+                        android:clickable="true"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Time 2"
+                        android:textSize="12sp"
+                        android:textColor="@color/gray"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="8dp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Bouton Update -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUpdateMedication"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Update Medication"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:background="@drawable/button_primary_blue"
+                android:layout_marginBottom="8dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

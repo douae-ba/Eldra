@@ -5,7 +5,7 @@
         android:title="Medications"
         android:icon="@drawable/home"/>
     <item
-        android:id="@+id/search_nav"
+        android:id="@+id/navigation_people"
         android:title="People"
         android:icon="@drawable/people"/>
     <item

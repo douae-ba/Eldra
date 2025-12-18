@@ -5,6 +5,8 @@ import androidx.room.PrimaryKey;
 import androidx.room.ColumnInfo;
 import androidx.room.ForeignKey;
 
+import java.util.List;
+
 @Entity(tableName = "medicament_patient",
         foreignKeys = {
                 // Lien vers le Patient (Si le patient est supprimé, son traitement aussi)
@@ -29,16 +31,16 @@ public class MedicamentPatient {
 
     // CLÉ 2 : Quel médicament ? (L'ID venant de la table Medicament)
     @ColumnInfo(name = "medicamentId", index = true)
-    public long medicamentId;
+    public String medicamentId;
 
     // Infos spécifiques au patient
     @ColumnInfo(name = "stock")
     public int stock; // "Mon" stock de ce médicament
 
     @ColumnInfo(name = "heuresDePrise")
-    public String heuresDePrise; // "Mes" heures (ex: "08:00, 20:00")
+    public List<String> heuresDePrise; // "Mes" heures (ex: "08:00, 20:00")
 
-    public MedicamentPatient(String patientId, long medicamentId, int stock, String heuresDePrise) {
+    public MedicamentPatient(String patientId, String medicamentId, int stock, List<String> heuresDePrise) {
         this.patientId = patientId;
         this.medicamentId = medicamentId;
         this.stock = stock;

@@ -66,7 +66,7 @@ public class RappelMedicamentActivity extends AppCompatActivity {
         });
 
         // Appeler la récupération depuis Firestore
-        long medicamentId = getIntent().getLongExtra("medicamentId", -1);
+        String medicamentId = getIntent().getStringExtra("medicamentId");
 
         viewModel.getMedicament(medicamentId);
 
@@ -97,11 +97,11 @@ public class RappelMedicamentActivity extends AppCompatActivity {
     }
 
     private void updateUI(Medicaments medicament){
-        medicationName.setText(medicament.nom);
-        dosageText.setText("Dosage : " + medicament.dosage);
+        medicationName.setText(medicament.getNom());
+        dosageText.setText("Dosage : " + medicament.getDosage());
 
         Glide.with(this)
-                .load(medicament.imageUrl)
+                .load(medicament.getImageUrl())
                 .placeholder(R.drawable.placeholder_medication)
                 .into(medicationImage);
     }

@@ -7,7 +7,7 @@
     android:fillViewport="true"
     android:id="@+id/add_scan"
     android:background="@color/white"
-    tools:context=".ui.superviseur.fragment_manual_entry">
+    tools:context=".ui.superviseur.ScanBarcodeFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,6 +15,7 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <!-- Bouton de scan avec icône -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnScanbarcode"
             android:layout_width="match_parent"
@@ -31,16 +32,115 @@
             android:paddingVertical="16dp"
             android:textAllCaps="false"
             android:gravity="center"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="16dp"
             app:cornerRadius="12dp"/>
 
+        <!-- Affichage du médicament scanné -->
+        <TextView
+            android:id="@+id/tvScannedMedication"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✓ Medication Name"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#4CAF50"
+            android:background="#E8F5E9"
+            android:padding="12dp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            app:cornerRadius="8dp"/>
 
+        <!-- Image du produit -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <ImageView
+                android:id="@+id/ivmedicationImage"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/placeholder_medication"
+                android:background="@drawable/edittext_bg"
+                android:padding="8dp"
+                android:visibility="gone"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUploadImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Upload Image"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:backgroundTint="#FF6B6B"
+                android:layout_marginTop="8dp"
+                android:textAllCaps="false"
+                app:cornerRadius="8dp"
+                app:icon="@drawable/ic_camera"
+                app:iconSize="20dp"
+                android:visibility="gone"/>
+        </LinearLayout>
+
+        <!-- Nom du médicament -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Medication Name *"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/etMedicationName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edittext_bg"
+            android:padding="16dp"
+            android:textSize="14sp"
+            android:textColor="@android:color/black"
+            android:textColorHint="#757575"
+            android:inputType="textCapWords"
+            android:hint="e.g., Doliprane"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Description personnalisée -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Description (Optional)"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/etMedicationDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edittext_bg"
+            android:padding="16dp"
+            android:textSize="14sp"
+            android:textColor="@android:color/black"
+            android:textColorHint="#757575"
+            android:inputType="textMultiLine|textCapSentences"
+            android:minLines="3"
+            android:maxLines="5"
+            android:gravity="top|start"
+            android:hint="Add a custom description for this medication..."
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Quantité totale -->
         <TextView
             android:id="@+id/textView4"
             android:layout_width="wrap_content"
-            android:layout_height="17dp"
+            android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="Total Quantity"
+            android:text="Total Quantity (Stock) *"
             android:textColor="@color/black"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -53,63 +153,69 @@
             android:padding="16dp"
             android:textSize="14sp"
             android:inputType="number"
+            android:textColorHint="#757575"
+            android:hint="e.g., 30"
+            android:textColor="@android:color/black"
             android:layout_marginBottom="20dp"/>
 
+        <!-- Dose -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Dose"
+            android:text="Dose (pills per intake) *"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="@color/black"
             android:layout_marginBottom="8dp"/>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:background="@drawable/edittext_bg"
-        android:gravity="center_vertical"
-        android:layout_marginBottom="20dp">
-
-        <EditText
-            android:id="@+id/etDose"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="1"
-            android:background="@null"
-            android:textSize="14sp"
-            android:inputType="number"
-            android:padding="16dp"/>
-
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="horizontal"
+            android:background="@drawable/edittext_bg"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="20dp">
 
-            <ImageButton
-                android:id="@+id/btnIncrease"
+            <EditText
+                android:id="@+id/etDose"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="1"
+                android:background="@null"
+                android:textSize="14sp"
+                android:inputType="number"
+                android:textColor="@android:color/black"
+                android:padding="16dp"/>
+
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_arrow_up"
-                android:background="?attr/selectableItemBackground"
-                android:contentDescription="Increase"/>
+                android:orientation="vertical">
 
-            <ImageButton
-                android:id="@+id/btnDecrease"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_arrow_down"
-                android:background="?attr/selectableItemBackground"
-                android:contentDescription="Decrease"/>
+                <ImageButton
+                    android:id="@+id/btnIncrease"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_arrow_up"
+                    android:background="?attr/selectableItemBackground"
+                    android:contentDescription="Increase"/>
+
+                <ImageButton
+                    android:id="@+id/btnDecrease"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_arrow_down"
+                    android:background="?attr/selectableItemBackground"
+                    android:contentDescription="Decrease"/>
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
 
+        <!-- Fréquence par jour -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="How many times per day?"
+            android:text="How many times per day? *"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="@color/black"
@@ -121,54 +227,29 @@
             android:layout_height="wrap_content"
             android:background="@drawable/edittext_bg"
             android:padding="16dp"
-            android:layout_marginBottom="20dp"/>
+            android:layout_marginBottom="20dp"
+            android:textColor="@android:color/black"/>
 
+        <!-- Heures de prise -->
         <TextView
+            android:id="@+id/tvTimesLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Notification Times "
+            android:text="Intake Times *"
             android:textSize="14sp"
             android:textStyle="bold"
-
             android:textColor="@color/black"
-            android:layout_marginBottom="8dp"/>
+            android:layout_marginBottom="8dp"
+            android:visibility="gone"/>
 
-    <LinearLayout
-        android:id="@+id/timeEntriesContainer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginBottom="24dp">
         <LinearLayout
+            android:id="@+id/timeEntriesContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="8dp">
+            android:orientation="vertical"
+            android:layout_marginBottom="24dp"/>
 
-            <EditText
-                android:id="@+id/etTime1"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="time"
-                android:background="@drawable/edittext_bg"
-                android:padding="16dp"
-                android:textSize="14sp"
-                android:focusable="false"
-                android:clickable="true"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Time\n1"
-                android:textSize="12sp"
-                android:textColor="@color/gray"
-                android:gravity="center"
-                android:layout_marginStart="12dp"/>
-        </LinearLayout>
-    </LinearLayout>
-
+        <!-- Bouton d'ajout -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddMedication"
             android:layout_width="match_parent"

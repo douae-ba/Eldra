@@ -43,11 +43,11 @@
         android:layout_marginBottom="16dp">
 
         <TextView
-            android:id="@+id/tabManualEntry"
+            android:id="@+id/tabScanBarcode"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Manual Entry"
+            android:text="Scan Barcode"
             android:textSize="14sp"
             android:textColor="@color/black"
             android:background="@drawable/tab_selected_bg"
@@ -57,11 +57,11 @@
             android:focusable="true" />
 
         <TextView
-            android:id="@+id/tabScanBarcode"
+            android:id="@+id/tabManualEntry"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Scan Barcode"
+            android:text="Manual Entry"
             android:textSize="14sp"
             android:textColor="@color/gray"
             android:background="@android:color/transparent"

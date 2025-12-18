@@ -1,6 +1,7 @@
 package com.example.eldra.ui.viewmodel;
 
 import android.app.Application;
+import android.util.Log;
 
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
@@ -71,10 +72,9 @@ public class PeopleCareViewModel extends AndroidViewModel {
                         userRepository.getUserById(currentUserId, new OnCompleteListener<User>() {
                             @Override
                             public void onSuccess(User currentUser) {
-                                if (currentUser != null) {
-                                    String displayName = currentUser.getName() != null
-                                            ? currentUser.getName()
-                                            : (currentUser.getFirstName() + " " + currentUser.getLastName()).trim();
+                                /*if (currentUser != null) {
+                                    String displayName = (currentUser.getFirstName() + " " + currentUser.getLastName()).trim();
+
 
                                     people.add(new PeopleCareItem(
                                             currentUser.getUserId(),
@@ -83,7 +83,7 @@ public class PeopleCareViewModel extends AndroidViewModel {
                                             null,
                                             null
                                     ));
-                                }
+                                }*/
 
                                 // Ajouter les personnes dont on s'occupe
                                 for (QueryDocumentSnapshot doc : task.getResult()) {
@@ -97,13 +97,11 @@ public class PeopleCareViewModel extends AndroidViewModel {
                                             String role;
 
                                             if (patient != null) {
-                                                displayName = patient.getName() != null
-                                                        ? patient.getName()
-                                                        : (patient.getFirstName() + " " + patient.getLastName()).trim();
+                                                displayName = (patient.getFirstName() + " " + patient.getLastName()).trim();
                                                 role = patient.getRole();
                                             } else {
-                                                displayName = "Patient";
-                                                role = "ROLE_PATIENT";
+                                                displayName = "Aucun patient existant";
+                                                role = "pas de patient";
                                             }
 
                                             people.add(new PeopleCareItem(
@@ -119,14 +117,8 @@ public class PeopleCareViewModel extends AndroidViewModel {
 
                                         @Override
                                         public void onFailure(Exception e) {
-                                            people.add(new PeopleCareItem(
-                                                    relation.patientId,
-                                                    "Patient",
-                                                    "ROLE_PATIENT",
-                                                    relation.nomRelation,
-                                                    relation.statut
-                                            ));
-                                            peopleLiveData.setValue(new ArrayList<>(people));
+                                            Log.e("PeopleCareViewModel", "Erreur chargement patient", e);
+                                            errorLiveData.setValue("Erreur chargement patient: " + e.getMessage());
                                         }
                                     });
                                 }
