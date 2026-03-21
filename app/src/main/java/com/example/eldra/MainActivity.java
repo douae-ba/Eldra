@@ -1,6 +1,5 @@
 package com.example.eldra;
 
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -15,11 +14,11 @@ import androidx.work.OneTimeWorkRequest;
 import androidx.work.WorkManager;
 
 import com.example.eldra.MedicationsFragment;
-import com.example.eldra.PeopleFragment;
-import com.example.eldra.ProfileFragment;
+import com.example.eldra.ui.superviseur.PeopleCareActivity;
 import com.example.eldra.R;
 import com.example.eldra.ui.test.TestBilanActivity;
 import com.example.eldra.ui.viewmodel.auth.LoginActivity;
+import com.example.eldra.ui.viewmodel.profile.ProfileActivity;
 import com.example.eldra.util.NotificationScheduler;
 import com.example.eldra.util.SessionManager;
 import com.example.eldra.util.WorkManagerScheduler;
@@ -32,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
     private BottomNavigationView bottomNavigationView;
     private boolean isSupervisor;
     private static final String TAG = "MainActivity";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -90,6 +90,7 @@ public class MainActivity extends AppCompatActivity {
         // Vérifier combien d'items sont chargés
         int menuItemCount = bottomNavigationView.getMenu().size();
         android.util.Log.d("MainActivity", "Nombre d'items dans le menu: " + menuItemCount);
+
         // Gérer les clics sur les onglets
         bottomNavigationView.setOnItemSelectedListener(new BottomNavigationView.OnItemSelectedListener() {
             @Override
@@ -103,10 +104,15 @@ public class MainActivity extends AppCompatActivity {
                 } else if (itemId == R.id.navigation_people) {
                     // L'onglet "Personnes" n'existe que pour les superviseurs
                     if (isSupervisor) {
-                        selectedFragment = new PeopleFragment();
+                        Intent intent = new Intent(MainActivity.this, PeopleCareActivity.class);
+                        startActivity(intent);
+                        return true;  // Important : retourner true ici
                     }
                 } else if (itemId == R.id.navigation_profile) {
-                    selectedFragment = new ProfileFragment();
+                    // ✅ CORRECTION : Lancer ProfileActivity comme une activité
+                    Intent intent = new Intent(MainActivity.this, ProfileActivity.class);
+                    startActivity(intent);
+                    return true;  // Important : retourner true ici
                 }
 
                 // Remplacer le fragment actuel
@@ -124,8 +130,16 @@ public class MainActivity extends AppCompatActivity {
 
         // Charger le fragment par défaut (Médicaments)
         if (savedInstanceState == null) {
-            bottomNavigationView.setSelectedItemId(R.id.navigation_medications);
+            String selectedTab = getIntent().getStringExtra("selected_tab");
+
+            if ("profile".equals(selectedTab)) {
+                bottomNavigationView.setSelectedItemId(R.id.navigation_profile);
+            } else {
+                // Par défaut : Médicaments
+                bottomNavigationView.setSelectedItemId(R.id.navigation_medications);
+            }
         }
+
         // Démarrer la vérification des doses manquées
         String userRole = sessionManager.getUserRole();
         if ("SUPERVISOR".equals(userRole)) {
@@ -133,6 +147,7 @@ public class MainActivity extends AppCompatActivity {
             WorkManagerScheduler.scheduleMissedDoseChecker(this);
             Log.d("MainActivity", "✅ Service de vérification des doses démarré");
         }
+
         // ========== NOUVEAU CODE POUR LES NOTIFICATIONS ==========
 
         // 1. Récupérer et sauvegarder le token FCM
@@ -159,12 +174,13 @@ public class MainActivity extends AppCompatActivity {
 
     /**
      * Méthode publique pour déconnecter l'utilisateur
-     * Peut être appelée depuis ProfileFragment
+     * Peut être appelée depuis ProfileActivity
      */
     public void logout() {
         sessionManager.logout();
         goToLogin();
     }
+
     /**
      * Initialise Firebase Cloud Messaging et récupère le token
      */
@@ -230,5 +246,22 @@ public class MainActivity extends AppCompatActivity {
                                 Log.e(TAG, "❌ Erreur création document user avec token", e2);
                             });
                 });
+    }
+
+
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+
+        // Vérifier si un onglet spécifique doit être sélectionné
+        String selectedTab = intent.getStringExtra("selected_tab");
+
+        if ("medications".equals(selectedTab)) {
+            bottomNavigationView.setSelectedItemId(R.id.navigation_medications);
+        } else if ("profile".equals(selectedTab)) {
+            bottomNavigationView.setSelectedItemId(R.id.navigation_profile);
+        }
     }
 }

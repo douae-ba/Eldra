@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:id="@+id/add_scan"
+    android:background="@color/white"
+    tools:context=".ui.superviseur.ScanBarcodeFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Bouton de scan avec icône -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnScanbarcode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Scanner le code-barres"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/primary_teal"
+            app:icon="@drawable/ic_scan"
+            app:iconSize="32dp"
+            app:iconTint="@color/white"
+            app:iconPadding="4dp"
+            android:paddingVertical="16dp"
+            android:textAllCaps="false"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"
+            app:cornerRadius="12dp"/>
+
+        <!-- Affichage du médicament scanné -->
+        <TextView
+            android:id="@+id/tvScannedMedication"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✓ Nom du médicament"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#4CAF50"
+            android:background="#E8F5E9"
+            android:padding="12dp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            app:cornerRadius="8dp"/>
+
+        <!-- Image du produit -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <ImageView
+                android:id="@+id/ivmedicationImage"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/placeholder_medication"
+                android:background="@drawable/edittext_bg"
+                android:padding="8dp"
+                android:visibility="gone"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUploadImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Télécharger une image"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:backgroundTint="#FF6B6B"
+                android:layout_marginTop="8dp"
+                android:textAllCaps="false"
+                app:cornerRadius="8dp"
+                app:icon="@drawable/ic_camera"
+                app:iconSize="20dp"
+                android:visibility="gone"/>
+        </LinearLayout>
+
+        <!-- Nom du médicament -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nom du médicament *"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/etMedicationName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edittext_bg"
+            android:padding="16dp"
+            android:textSize="14sp"
+            android:textColor="@android:color/black"
+            android:textColorHint="#757575"
+            android:inputType="textCapWords"
+            android:hint="ex: Doliprane"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Description personnalisée -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Description (Optionnel)"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/etMedicationDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edittext_bg"
+            android:padding="16dp"
+            android:textSize="14sp"
+            android:textColor="@android:color/black"
+            android:textColorHint="#757575"
+            android:inputType="textMultiLine|textCapSentences"
+            android:minLines="3"
+            android:maxLines="5"
+            android:gravity="top|start"
+            android:hint="Ajoutez une description personnalisée pour ce médicament..."
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Quantité totale -->
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="Quantité totale (Stock) *"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etTotalQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edittext_bg"
+            android:padding="16dp"
+            android:textSize="14sp"
+            android:inputType="number"
+            android:textColorHint="#757575"
+            android:hint="ex: 30"
+            android:textColor="@android:color/black"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Dose -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dose (comprimés par prise) *"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@drawable/edittext_bg"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="20dp">
+
+            <EditText
+                android:id="@+id/etDose"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="1"
+                android:background="@null"
+                android:textSize="14sp"
+                android:inputType="number"
+                android:textColor="@android:color/black"
+                android:padding="16dp"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageButton
+                    android:id="@+id/btnIncrease"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_arrow_up"
+                    android:background="?attr/selectableItemBackground"
+                    android:contentDescription="Augmenter"/>
+
+                <ImageButton
+                    android:id="@+id/btnDecrease"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_arrow_down"
+                    android:background="?attr/selectableItemBackground"
+                    android:contentDescription="Diminuer"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Fréquence par jour -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Combien de fois par jour ? *"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginBottom="8dp"/>
+
+        <Spinner
+            android:id="@+id/spinnerTimesPerDay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edittext_bg"
+            android:padding="16dp"
+            android:layout_marginBottom="20dp"
+            android:textColor="@android:color/black"/>
+
+        <!-- Heures de prise -->
+        <TextView
+            android:id="@+id/tvTimesLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Heures de prise *"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone"/>
+
+        <LinearLayout
+            android:id="@+id/timeEntriesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Bouton d'ajout -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddMedication"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ajouter le médicament"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/primary_teal"
+            android:paddingVertical="16dp"
+            android:textAllCaps="false"
+            app:cornerRadius="12dp"/>
+
+    </LinearLayout>
+</ScrollView>

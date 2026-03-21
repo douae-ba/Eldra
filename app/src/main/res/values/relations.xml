@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tableau des relations disponibles -->
+    <string-array name="relationship_types">
+        <item>Mère</item>
+        <item>Père</item>
+        <item>Époux/Épouse</item>
+        <item>Partenaire</item>
+        <item>Fils</item>
+        <item>Fille</item>
+        <item>Frère</item>
+        <item>Sœur</item>
+        <item>Grand-père</item>
+        <item>Grand-mère</item>
+        <item>Petit-fils</item>
+        <item>Petite-fille</item>
+        <item>Oncle</item>
+        <item>Tante</item>
+        <item>Neveu</item>
+        <item>Nièce</item>
+        <item>Cousin</item>
+        <item>Cousine</item>
+        <item>Ami proche</item>
+        <item>Voisin</item>
+        <item>Aidant professionnel</item>
+        <item>Infirmier/Infirmière</item>
+        <item>Médecin traitant</item>
+        <item>Assistante sociale</item>
+        <item>Tuteur/Tutrice</item>
+        <item>Autre</item>
+    </string-array>
+</resources>

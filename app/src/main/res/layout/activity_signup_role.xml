@@ -13,7 +13,7 @@
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:layout_marginTop="32dp"
-        android:contentDescription="App Logo"
+        android:contentDescription="Logo de l'application"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -57,10 +57,10 @@
     <!-- Title -->
     <TextView
         android:id="@+id/tvChooseRole"
-        android:text="Choose your role"
+        android:text="Choisissez votre rôle"
         android:textSize="20sp"
         android:textStyle="bold"
-        android:textColor="#5c9c9c"
+        android:textColor="@color/primary_teal"
         android:layout_marginTop="24dp"
         app:layout_constraintTop_toBottomOf="@id/paginationDots"
         app:layout_constraintStart_toStartOf="parent"
@@ -88,7 +88,7 @@
             android:layout_height="160dp"
             app:cardCornerRadius="12dp"
             app:cardElevation="4dp"
-            app:strokeColor="#b3dba3"
+            app:strokeColor="@color/primary_green"
             app:strokeWidth="2dp"
             app:cardBackgroundColor="@android:color/white">
 
@@ -100,7 +100,7 @@
                 android:layout_height="match_parent">
 
                 <TextView
-                    android:text="Supervisor"
+                    android:text="Superviseur"
                     android:textStyle="bold"
                     android:textSize="18sp"
                     android:textColor="#000000"
@@ -108,7 +108,7 @@
                     android:layout_height="wrap_content" />
 
                 <TextView
-                    android:text="Caregiver managing elderly relatives"
+                    android:text="Aidant qui gère les personnes âgées"
                     android:textSize="14sp"
                     android:layout_marginTop="4dp"
                     android:layout_width="wrap_content"
@@ -123,7 +123,7 @@
             android:layout_height="160dp"
             app:cardCornerRadius="12dp"
             app:cardElevation="4dp"
-            app:strokeColor="#d0b1d3"
+            app:strokeColor="@color/primary_purple"
             app:strokeWidth="2dp"
             app:cardBackgroundColor="@android:color/white">
 
@@ -135,7 +135,7 @@
                 android:layout_height="match_parent">
 
                 <TextView
-                    android:text="Care Recipient"
+                    android:text="Personne supervisée"
                     android:textStyle="bold"
                     android:textSize="18sp"
                     android:textColor="#000000"
@@ -143,7 +143,7 @@
                     android:layout_height="wrap_content" />
 
                 <TextView
-                    android:text="Elderly person being cared for"
+                    android:text="Personne âgée prise en charge"
                     android:textSize="14sp"
                     android:layout_marginTop="4dp"
                     android:layout_width="wrap_content"
@@ -155,12 +155,12 @@
     <!-- Back Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBack"
-        android:text="Back"
+        android:text="Retour"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginBottom="16dp"
-        android:backgroundTint="#d0b1d3"
+        android:backgroundTint="@color/primary_purple"
         android:textColor="@android:color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -168,12 +168,12 @@
     <!-- Next Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnNext"
-        android:text="Next"
+        android:text="Suivant"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="16dp"
-        android:backgroundTint="#5c9c9c"
+        android:backgroundTint="@color/primary_teal"
         android:textColor="@android:color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />

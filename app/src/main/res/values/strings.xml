@@ -1,15 +1,26 @@
 <resources>
+    <!-- ============================================ -->
+    <!-- NOM DE L'APPLICATION -->
+    <!-- ============================================ -->
     <string name="app_name">Eldra</string>
-    <!-- Navigation Bottom -->
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION BOTTOM BAR -->
+    <!-- ============================================ -->
     <string name="nav_medications">Médicaments</string>
     <string name="nav_people">Personnes</string>
     <string name="nav_profile">Profil</string>
 
-    <!-- Titres des fragments -->
+    <!-- ============================================ -->
+    <!-- TITRES DES FRAGMENTS -->
+    <!-- ============================================ -->
     <string name="title_my_medications">Mes Médicaments</string>
     <string name="title_my_people">Mes Personnes</string>
     <string name="title_my_profile">Mon Profil</string>
 
+    <!-- ============================================ -->
+    <!-- GESTION DES PERSONNES -->
+    <!-- ============================================ -->
     <string name="people_i_care_for">People I Care For</string>
     <string name="no_people_message">No people added yet.\nTap + to add someone.</string>
     <string name="add_person_to_care_for">+ Add Person to Care For</string>
@@ -22,4 +33,41 @@
     <string name="send_request">Send Request</string>
     <string name="pending_acceptance">Pending acceptance</string>
     <string name="myself">Myself</string>
+
+    <!-- ============================================ -->
+    <!-- SCAN CODE-BARRES (projet de l'amie) -->
+    <!-- ============================================ -->
+    <string name="scan_barcode">Scanner le code-barres</string>
+    <string name="manual_entry">Saisie manuelle</string>
+    <string name="scanning_instruction">Placez le code-barres dans le cadre</string>
+    <string name="scan_error">Erreur lors du scan</string>
+
+    <!-- ============================================ -->
+    <!-- MÉDICAMENTS -->
+    <!-- ============================================ -->
+    <string name="add_medication">Ajouter un médicament</string>
+    <string name="edit_medication">Modifier le médicament</string>
+    <string name="delete_medication">Supprimer le médicament</string>
+    <string name="medication_name">Nom du médicament</string>
+    <string name="medication_dosage">Dosage</string>
+    <string name="medication_times">Horaires</string>
+    <string name="medication_quantity">Quantité</string>
+
+    <!-- ============================================ -->
+    <!-- BOUTONS GÉNÉRIQUES -->
+    <!-- ============================================ -->
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+    <string name="delete">Supprimer</string>
+    <string name="edit">Modifier</string>
+    <string name="confirm">Confirmer</string>
+
+    <!-- ============================================ -->
+    <!-- MESSAGES -->
+    <!-- ============================================ -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="loading">Chargement…</string>
+    <string name="error_occurred">Une erreur s\'est produite</string>
+    <string name="success">Succès</string>
+
 </resources>

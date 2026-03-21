@@ -7,18 +7,18 @@ package com.example.eldra.data.model;
 public class PersonWithRelation {
 
     // Informations de la personne
-    public String userId;           // ID de la personne supervisée
-    public String firstName;        // Prénom
-    public String lastName;         // Nom
-    public String email;            // Email
+    public String userId;
+    public String firstName;
+    public String lastName;
+    public String email;
 
     // Informations de la relation
-    public String relationId;       // ID du document relation_soin dans Firebase
-    public String nomRelation;      // Ex: "Mother", "Father", "Aunt"
-    public String statut;           // "pending" ou "accepted"
+    public String relationId;
+    public String nomRelation;
+    public String statut;
 
     // Flag spécial pour "Me"
-    public boolean isMe;            // true si c'est le superviseur lui-même
+    public boolean isMe;
 
     /**
      * Constructeur vide requis pour Firebase
@@ -45,7 +45,12 @@ public class PersonWithRelation {
      * Obtenir le nom complet
      */
     public String getFullName() {
-        return firstName + " " + lastName;
+        if (firstName == null && lastName == null) {
+            return "Utilisateur";
+        }
+        String first = firstName != null ? firstName : "";
+        String last = lastName != null ? lastName : "";
+        return (first + " " + last).trim();
     }
 
     /**

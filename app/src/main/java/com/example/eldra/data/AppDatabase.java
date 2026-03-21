@@ -4,6 +4,7 @@ import android.content.Context;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.TypeConverters;
 
 import com.example.eldra.data.datasource.room.HistoriquePriseDAO;
 import com.example.eldra.data.datasource.room.MedicamentPatientDAO;
@@ -16,37 +17,81 @@ import com.example.eldra.data.model.Medicaments;
 import com.example.eldra.data.model.RelationSoin;
 import com.example.eldra.data.model.User;
 
-// 1. C'est ici qu'on "rassemble" toutes les classes créées précédemment
-@Database(entities = {
-        User.class,
-        RelationSoin.class,
-        Medicaments.class,
-        MedicamentPatient.class,
-        HistoriquePrise.class
-},
-        version = 2,
-        exportSchema = false)
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
+/**
+ * Base de données Room principale de l'application
+ *
+ * Contient toutes les tables (entities) et DAOs
+ */
+@Database(
+        entities = {
+                User.class,
+                RelationSoin.class,
+                Medicaments.class,
+                MedicamentPatient.class,
+                HistoriquePrise.class
+        },
+        version = 2,  // ✅ GARDER version 2 (vous avez changé de long à String)
+        exportSchema = false
+)
+@TypeConverters(Converters.class)
 public abstract class AppDatabase extends RoomDatabase {
 
-    // 2. On liste les DAOs (les accès aux tables)
+    // ═══════════════════════════════════════════════════════════════
+    // EXECUTOR PARTAGÉ POUR OPÉRATIONS ASYNCHRONES
+    // ═══════════════════════════════════════════════════════════════
+
+    /**
+     * Executor pour les opérations d'écriture en base de données
+     *
+     * UTILITÉ :
+     * - Évite de bloquer le thread principal (UI)
+     * - Thread pool partagé pour toutes les opérations DB
+     * - Meilleure performance qu'un nouveau thread à chaque fois
+     *
+     * USAGE EXEMPLE :
+     * AppDatabase.databaseWriteExecutor.execute(() -> {
+     *     userDao().insert(user);
+     * });
+     */
+    public static final Executor databaseWriteExecutor = Executors.newSingleThreadExecutor();
+
+    // ═══════════════════════════════════════════════════════════════
+    // DAOs (Data Access Objects)
+    // ═══════════════════════════════════════════════════════════════
+
     public abstract UserDAO userDao();
-     public abstract MedicamentsDAO medicamentDao();
+    public abstract MedicamentsDAO medicamentDao();
     public abstract RelationSoinDAO relationSoinDao();
     public abstract MedicamentPatientDAO medicamentPatientDao();
     public abstract HistoriquePriseDAO historiquePriseDao();
 
+    // ═══════════════════════════════════════════════════════════════
+    // SINGLETON PATTERN
+    // ═══════════════════════════════════════════════════════════════
 
-
-    // 3. LE SINGLETON (Pour empêcher d'ouvrir la base 2 fois en même temps)
     private static volatile AppDatabase INSTANCE;
 
+    /**
+     * Obtenir l'instance unique de la base de données
+     *
+     * PATTERN SINGLETON :
+     * - Garantit qu'une seule instance existe
+     * - Thread-safe (synchronized)
+     * - Lazy initialization (créée seulement quand nécessaire)
+     */
     public static AppDatabase getDatabase(final Context context) {
         if (INSTANCE == null) {
             synchronized (AppDatabase.class) {
                 if (INSTANCE == null) {
-                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
-                                    AppDatabase.class, "eldra_database_local") // Nom du fichier .db
-                            .fallbackToDestructiveMigration() // Si on change la structure, on efface tout (bien pour le dev)
+                    INSTANCE = Room.databaseBuilder(
+                                    context.getApplicationContext(),
+                                    AppDatabase.class,
+                                    "eldra_database_local"
+                            )
+                            .fallbackToDestructiveMigration()  // ⚠️ Efface et recrée si structure change
                             .build();
                 }
             }

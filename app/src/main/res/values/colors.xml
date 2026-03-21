@@ -1,32 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- ============================================ -->
+    <!-- COULEURS DE BASE -->
+    <!-- ============================================ -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-
     <color name="gray">#6c757d</color>
-    <color name="bleu">#023e7d</color>
-    <color name="bleu_bg">#8ecae6</color>
+    <color name="gray_dark">#333333</color>
+    <color name="gray_light">#F5F5F5</color>
 
-    <!-- Couleurs de votre cahier des charges -->
+    <!-- ============================================ -->
+    <!-- COULEURS PRINCIPALES (cahier des charges) -->
+    <!-- VOS COULEURS PRIORITAIRES -->
+    <!-- ============================================ -->
     <color name="primary_teal">#71adb2</color>
     <color name="primary_purple">#d2b1d7</color>
     <color name="primary_green">#b9dfb8</color>
 
-    <!-- Couleurs pour la navigation -->
-    <color name="nav_selected">#71adb2</color>
-    <color name="nav_unselected">#9E9E9E</color>
-
-    <!-- Couleurs de fond -->
-    <color name="background_light">#F5F5F5</color>
-    <color name="card_background">#FFFFFF</color>
-
-    <!-- Couleurs de texte -->
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
-    <color name="text_orange">#eeb829</color>
+    <!-- ============================================ -->
+    <!-- COULEURS SECONDAIRES (votre projet) -->
+    <!-- ============================================ -->
+    <color name="bleu">#023e7d</color>
+    <color name="bleu_bg">#8ecae6</color>
+    <color name="bleu_bg_light">#F0F8FF</color>
 
     <color name="primary">#0064e0</color>
     <color name="primary_dark">#004bb5</color>
     <color name="secondary">#5c9c9c</color>
+
+    <!-- ============================================ -->
+    <!-- COULEURS SUPPLÉMENTAIRES (projet de l'amie) -->
+    <!-- ============================================ -->
+    <color name="green">#008000</color>
+    <color name="teal_dark">#4a7d7d</color>
+    <color name="green_dark">#9bc58c</color>
+    <color name="lavender">#d0b1d3</color>
+    <color name="lavender_light">#e5d4e7</color>
+
+    <!-- Couleurs d'alerte -->
+    <color name="warning_orange">#FF9800</color>
+    <color name="orange_alert">#F57C00</color>
+    <color name="text_orange">#eeb829</color>
+
+    <!-- ============================================ -->
+    <!-- COULEURS DE NAVIGATION -->
+    <!-- ============================================ -->
+    <color name="nav_selected">#71adb2</color>
+    <color name="nav_unselected">#9E9E9E</color>
+
+    <!-- ============================================ -->
+    <!-- COULEURS DE FOND -->
+    <!-- ============================================ -->
+    <color name="background_light">#F5F5F5</color>
+    <color name="card_background">#FFFFFF</color>
+
+    <!-- ============================================ -->
+    <!-- COULEURS DE TEXTE -->
+    <!-- ============================================ -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+
+    <!-- ============================================ -->
+    <!-- COULEURS TRANSPARENTES -->
+    <!-- ============================================ -->
+    <color name="white_transparent_20">#33FFFFFF</color>
+    <color name="black_transparent_60">#99000000</color>
 
 </resources>

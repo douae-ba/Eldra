@@ -2,18 +2,37 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permissions nécessaires -->
+    <!-- ============================================ -->
+    <!-- PERMISSIONS (fusionnées des 2 projets) -->
+    <!-- ============================================ -->
+
+    <!-- Permissions de LOCALISATION (votre projet) -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <!-- Permissions pour les notifications -->
+
+    <!-- Permissions NOTIFICATIONS (les 2 projets) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Permissions RÉSEAU (les 2 projets) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-    <!-- Permission pour WorkManager en arrière-plan -->
+    <!-- Permission BOOT (votre projet - WorkManager) -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Permissions CAMÉRA (projet de l'amie - scan code-barres) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Permissions STOCKAGE (projet de l'amie - images) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- Features CAMÉRA (projet de l'amie) -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <application
         android:allowBackup="true"
@@ -39,16 +58,23 @@
         </activity>
 
         <!-- ============================================ -->
-        <!-- ACTIVITÉ PRINCIPALE : MainActivity -->
-        <!-- (Avec navigation bottom) -->
+        <!-- ACTIVITÉS PRINCIPALES (les 2 projets) -->
         <!-- ============================================ -->
+
+        <!-- MainActivity - Votre projet (navigation bottom) -->
         <activity
             android:name=".MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- DashboardActivity - Les 2 projets -->
+        <activity
+            android:name=".ui.viewmodel.auth.DashboardActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- ============================================ -->
-        <!-- FLUX D'INSCRIPTION (SignUp) -->
+        <!-- FLUX D'INSCRIPTION (SignUp) - Les 2 projets -->
         <!-- ============================================ -->
         <activity
             android:name=".ui.viewmodel.auth.SignUpRoleActivity"
@@ -75,25 +101,76 @@
             android:exported="false" />
 
         <!-- ============================================ -->
-        <!-- AUTRES ACTIVITÉS -->
+        <!-- ACTIVITÉS SUPERVISEUR (projet de l'amie) -->
         <!-- ============================================ -->
 
-        <!-- Profil (ancienne version - peut être supprimée plus tard) -->
+        <!-- Gestion des personnes -->
+        <activity
+            android:name=".ui.superviseur.PeopleCareActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Gestion des médicaments -->
+        <activity
+            android:name=".ui.superviseur.MedicationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Dialog d'ajout de médicament -->
+        <activity
+            android:name=".ui.superviseur.AddMedicationDialogActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Eldra.Dialog"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ============================================ -->
+        <!-- ACTIVITÉS SCAN CODE-BARRES (projet de l'amie) -->
+        <!-- ============================================ -->
+
+        <!-- Scan avec ZXing -->
+        <activity
+            android:name=".ui.superviseur.CaptureActivityPortrait"
+            android:exported="false"
+            android:stateNotNeeded="true"
+            android:theme="@style/zxing_CaptureTheme"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <!-- Scan avec ML Kit -->
+        <activity
+            android:name=".ui.superviseur.BarcodeScannerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Eldra.Fullscreen" />
+
+        <!-- ============================================ -->
+        <!-- ACTIVITÉS PATIENT (projet de l'amie) -->
+        <!-- ============================================ -->
+        <activity
+            android:name=".ui.patient.RappelMedicamentActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ============================================ -->
+        <!-- AUTRES ACTIVITÉS (votre projet) -->
+        <!-- ============================================ -->
+
+        <!-- Profil -->
         <activity
             android:name=".ui.viewmodel.profile.ProfileActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
-        <!-- Dashboard (ancienne version - sera remplacée par MainActivity) -->
-        <activity
-            android:name=".ui.viewmodel.auth.DashboardActivity"
-            android:exported="false" />
-        <!-- Activity de test pour le bilan de médicaments -->
+        <!-- Test Bilan -->
         <activity
             android:name=".ui.test.TestBilanActivity"
             android:label="Test Bilan"
             android:theme="@style/Theme.Eldra"
             android:exported="true" />
-        <!-- Service Firebase Messaging -->
+
+
+        <!-- ============================================ -->
+        <!-- SERVICE FIREBASE MESSAGING (UNIQUE) -->
+        <!-- On garde UNIQUEMENT le vôtre (plus complet) -->
+        <!-- ============================================ -->
         <service
             android:name=".util.MyFirebaseMessagingService"
             android:exported="false">
@@ -102,7 +179,9 @@
             </intent-filter>
         </service>
 
-        <!-- Métadonnées pour les notifications -->
+        <!-- ============================================ -->
+        <!-- MÉTADONNÉES FIREBASE -->
+        <!-- ============================================ -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_notifications" />

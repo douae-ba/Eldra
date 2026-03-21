@@ -21,7 +21,7 @@ public interface MedicamentsDAO {
     List<Medicaments> getAllMedicaments();
 
     @Query("SELECT * FROM medicaments WHERE medicamentId = :id")
-    Medicaments getMedicamentById(long id);
+    Medicaments getMedicamentById(String id);  // ✅ Changé : long → String
 
     @Delete
     void delete(Medicaments medicament);

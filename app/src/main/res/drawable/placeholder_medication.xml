@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#E8F5E9"
+        android:pathData="M0,0h200v200h-200z" />
+
+    <!-- Pill Shape -->
+    <group android:translateX="50" android:translateY="70">
+        <!-- Left half (lighter) -->
+        <path
+            android:fillColor="@color/primary_green"
+            android:pathData="M0,0h50v60h-50a30,30 0,0 1,0 -60z" />
+
+        <!-- Right half (darker) -->
+        <path
+            android:fillColor="@color/teal_dark"
+            android:pathData="M50,0h50a30,30 0,0 1,0 60h-50z" />
+
+        <!-- Divider line -->
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3"
+            android:pathData="M50,0v60" />
+    </group>
+
+    <!-- Plus sign decoration -->
+    <group android:translateX="85" android:translateY="50">
+        <path
+            android:fillColor="@color/lavender"
+            android:pathData="M-8,-2h16v4h-16zM-2,-8h4v16h-4z" />
+    </group>
+</vector>

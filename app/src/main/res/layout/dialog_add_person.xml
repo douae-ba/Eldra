@@ -1,88 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="24dp"
-    android:background="@android:color/white">
+    android:background="@drawable/bg_dialog">
 
-    <!-- Titre -->
     <TextView
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Ajouter une personne à superviser"
+        android:textColor="#212121"
         android:textSize="20sp"
-        android:textColor="@color/text_primary"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:layout_marginBottom="20dp"/>
+        android:fontFamily="sans-serif-medium"
+        android:layout_marginBottom="24dp" />
 
-    <!-- Champ "ID de l'utilisateur" -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="ID de l'utilisateur"
-        android:textSize="14sp"
-        android:textColor="@color/text_primary"
-        android:layout_marginBottom="8dp"/>
-
+    <!-- Champ ID Utilisateur avec bordure violette -->
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Entrez son ID utilisateur"
-        app:boxBackgroundMode="outline"
-        app:boxStrokeColor="@color/primary_teal"
-        app:hintTextColor="@color/primary_teal"
+        android:hint="ID Utilisateur"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        app:boxStrokeColor="#000"
+        app:hintTextColor="#000"
         android:layout_marginBottom="16dp">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/et_user_id"
+            android:id="@+id/etUserId"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="text"
-            android:maxLines="1"/>
-
+            android:textColor="#000" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Champ "Relation" -->
-    <TextView
+    <!-- Menu déroulant Relation avec fond BLANC -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/relationDropdown"
+        style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Relation"
-        android:textSize="14sp"
-        android:textColor="@color/text_primary"
-        android:layout_marginBottom="8dp"/>
+        android:hint="Relation"
+        app:boxBackgroundColor="#FFFFFF"
+        app:hintTextColor="#000"
+        app:endIconTint="#000"
+        android:layout_marginBottom="24dp">
 
-    <!-- Spinner (dropdown) pour choisir la relation -->
-    <Spinner
-        android:id="@+id/spinner_relationship"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:background="@drawable/spinner_background"
-        android:padding="12dp"
-        android:layout_marginBottom="16dp"/>
+        <AutoCompleteTextView
+            android:id="@+id/autoCompleteRelation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="none"
+            android:textColor="#000"
+            android:textColorHint="#757575" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Texte explicatif -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Cette personne recevra une notification pour accepter votre demande de supervision."
-        android:textSize="13sp"
-        android:textColor="@color/text_secondary"
-        android:layout_marginBottom="24dp"/>
-
-    <!-- Bouton "Envoyer la demande" -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_send_request"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Envoyer la demande"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        android:textAllCaps="false"
-        app:cornerRadius="8dp"
-        app:backgroundTint="@color/primary_teal"
-        android:paddingVertical="12dp"/>
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <Button
+            android:id="@+id/btnCancel"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="ANNULER"
+            android:textColor="#757575" />
+
+        <Button
+            android:id="@+id/btnSend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#2196F3"
+            android:text="Envoyer l'invitation"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
 
 </LinearLayout>

@@ -18,7 +18,6 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -34,7 +33,7 @@ import java.util.concurrent.Executors;
  * - Avec internet → Charge depuis Firebase + Sauvegarde dans Room (cache)
  * - Sans internet → Charge depuis Room (cache local)
  *
- * ✅ VERSION CORRIGÉE : Sauvegarde VRAIMENT dans Room !
+ * ✅ VERSION CORRIGÉE : Utilise String pour les IDs (compatible Firebase)
  */
 public class MedicationCacheRepository {
 
@@ -125,8 +124,7 @@ public class MedicationCacheRepository {
 
     /**
      * Charger depuis Firebase et sauvegarder dans Room
-     *
-     *  Sauvegarde maintenant dans Room !
+     * ✅ Version String ID
      */
     private void chargerDepuisFirebaseEtCacher(String userId, OnMedicationsLoadedListener listener) {
         Log.d(TAG, "🔥 Requête Firebase pour patientId: " + userId);
@@ -158,11 +156,15 @@ public class MedicationCacheRepository {
                         Log.d(TAG, "📄 Document trouvé: medicamentId=" + medicamentId + ", stock=" + stock);
 
                         if (medicamentId != null && !medicamentId.isEmpty()) {
+                            // ✅ Recherche par whereEqualTo au lieu de document()
                             firestore.collection("Medicaments")
-                                    .document(medicamentId)
+                                    .whereEqualTo("medicamentId", medicamentId)
+                                    .limit(1)
                                     .get()
-                                    .addOnSuccessListener(medicamentDoc -> {
-                                        if (medicamentDoc.exists()) {
+                                    .addOnSuccessListener(medSnapshot -> {
+                                        if (!medSnapshot.isEmpty()) {
+                                            DocumentSnapshot medicamentDoc = medSnapshot.getDocuments().get(0);
+
                                             String nom = medicamentDoc.getString("nom");
                                             String description = medicamentDoc.getString("description");
                                             String dosage = medicamentDoc.getString("dosage");
@@ -185,7 +187,7 @@ public class MedicationCacheRepository {
 
                                             medications.add(medication);
 
-                                            // ✅ CORRECTION CRITIQUE : Sauvegarder dans Room !
+                                            // ✅ Sauvegarder dans Room
                                             sauvegarderDansRoom(medication);
 
                                         } else {
@@ -216,7 +218,6 @@ public class MedicationCacheRepository {
                 })
                 .addOnFailureListener(e -> {
                     Log.e(TAG, "❌ Erreur Firebase, tentative de chargement depuis Room", e);
-                    // Si Firebase échoue, essayer de charger depuis Room
                     chargerDepuisRoom(userId, listener);
                 });
     }
@@ -226,29 +227,20 @@ public class MedicationCacheRepository {
     // ═══════════════════════════════════════════════════════════════
 
     /**
-     * ✅ MÉTHODE CORRIGÉE : Sauvegarde VRAIMENT dans Room
-     *
-     * PROBLÈME RÉSOLU :
-     * - Avant : Tentait de convertir String Firebase en long → Exception
-     * - Maintenant : Génère un hash numérique stable à partir du String
+     * ✅ VERSION STRING : Sauvegarde dans Room avec IDs String
      */
     private void sauvegarderDansRoom(Medication medication) {
         executorService.execute(() -> {
             try {
                 Log.d(TAG, "═══════════════════════════════════════");
                 Log.d(TAG, "💾 DÉBUT SAUVEGARDE ROOM");
-                Log.d(TAG, "Médicament ID (String): " + medication.getMedicamentId());
+                Log.d(TAG, "Médicament ID: " + medication.getMedicamentId());
                 Log.d(TAG, "Nom: " + medication.getNom());
                 Log.d(TAG, "Stock: " + medication.getStock());
 
-                // ✅ SOLUTION : Générer un ID numérique à partir du String
-                long medicamentIdLong = generateNumericId(medication.getMedicamentId());
-
-                Log.d(TAG, "Médicament ID (Long généré): " + medicamentIdLong);
-
-                // Sauvegarder dans la table medicaments
+                // ✅ Sauvegarder dans la table medicaments avec String ID
                 Medicaments medicamentEntity = new Medicaments(
-                        medicamentIdLong,
+                        medication.getMedicamentId(),  // ✅ String directement
                         medication.getNom(),
                         medication.getImageUrl(),
                         medication.getDescription(),
@@ -258,28 +250,22 @@ public class MedicationCacheRepository {
                 medicamentsDAO.insert(medicamentEntity);
                 Log.d(TAG, "✅ Médicament sauvegardé dans table 'medicaments'");
 
-                // Sauvegarder dans la table medicament_patient
-                String heuresString = "";
-                if (medication.getHeuresDePrise() != null && !medication.getHeuresDePrise().isEmpty()) {
-                    heuresString = String.join(",", medication.getHeuresDePrise());
-                }
-
+                // ✅ Sauvegarder dans la table medicament_patient
                 MedicamentPatient mp = new MedicamentPatient(
                         medication.getPatientId(),
-                        medicamentIdLong,
+                        medication.getMedicamentId(),  // ✅ String directement
                         medication.getStock(),
-                        heuresString
+                        medication.getHeuresDePrise()  // ✅ List<String> directement
                 );
 
                 medicamentPatientDAO.insert(mp);
                 Log.d(TAG, "✅ Association patient-médicament sauvegardée");
 
                 // Vérifier que la sauvegarde a réussi
-                Medicaments saved = medicamentsDAO.getMedicamentById(medicamentIdLong);
+                Medicaments saved = medicamentsDAO.getMedicamentById(medication.getMedicamentId());
                 if (saved != null) {
                     Log.d(TAG, "✅ VÉRIFICATION OK : Médicament trouvé dans Room");
-                    Log.d(TAG, "   Nom vérifié: " + saved.nom);
-                    Log.d(TAG, "   Stock vérifié: " + mp.stock);
+                    Log.d(TAG, "   Nom vérifié: " + saved.getNom());
                 } else {
                     Log.e(TAG, "❌ VÉRIFICATION ÉCHEC : Médicament non trouvé après sauvegarde");
                 }
@@ -299,14 +285,13 @@ public class MedicationCacheRepository {
     // ═══════════════════════════════════════════════════════════════
 
     /**
-     * Charger depuis la base Room locale (mode offline)
+     * ✅ VERSION STRING : Charger depuis Room avec IDs String
      */
     private void chargerDepuisRoom(String userId, OnMedicationsLoadedListener listener) {
         executorService.execute(() -> {
             try {
                 Log.d(TAG, "═══════════════════════════════════════");
                 Log.d(TAG, "🔍 DEBUG CHARGEMENT ROOM");
-                Log.d(TAG, "═══════════════════════════════════════");
                 Log.d(TAG, "📂 Lecture depuis Room pour userId: " + userId);
 
                 // ÉTAPE 1 : Récupérer les associations patient-médicament
@@ -315,98 +300,51 @@ public class MedicationCacheRepository {
                 Log.d(TAG, "📊 Nombre d'associations trouvées: " + medicamentPatients.size());
 
                 if (medicamentPatients.isEmpty()) {
-                    Log.d(TAG, "❌ PROBLÈME: Aucune association patient-médicament trouvée");
-                    Log.d(TAG, "   UserId cherché: " + userId);
-                    Log.d(TAG, "═══════════════════════════════════════");
+                    Log.d(TAG, "❌ Aucune association patient-médicament trouvée");
                     listener.onSuccess(new ArrayList<>());
                     return;
-                }
-
-                Log.d(TAG, "✅ Associations trouvées! Détails:");
-                for (int i = 0; i < medicamentPatients.size(); i++) {
-                    MedicamentPatient mp = medicamentPatients.get(i);
-                    Log.d(TAG, "   Association #" + (i+1) + ":");
-                    Log.d(TAG, "   - ID: " + mp.id);
-                    Log.d(TAG, "   - patientId: " + mp.patientId);
-                    Log.d(TAG, "   - medicamentRefId: " + mp.medicamentRefId);
-                    Log.d(TAG, "   - stock: " + mp.stock);
-                    Log.d(TAG, "   - heures: " + mp.heuresDePrise);
                 }
 
                 // ÉTAPE 2 : Charger les détails de chaque médicament
                 List<Medication> medications = new ArrayList<>();
 
-                for (int i = 0; i < medicamentPatients.size(); i++) {
-                    MedicamentPatient mp = medicamentPatients.get(i);
+                for (MedicamentPatient mp : medicamentPatients) {
+                    Log.d(TAG, "🔎 Recherche médicament: " + mp.medicamentId);
 
-                    Log.d(TAG, "");
-                    Log.d(TAG, "🔎 Recherche médicament #" + (i+1) + "/" + medicamentPatients.size());
-                    Log.d(TAG, "   medicamentRefId à chercher: " + mp.medicamentRefId);
-
-                    // Récupérer les détails du médicament
-                    Medicaments medicament = medicamentsDAO.getMedicamentById(mp.medicamentRefId);
+                    // ✅ Récupérer avec String ID
+                    Medicaments medicament = medicamentsDAO.getMedicamentById(mp.medicamentId);
 
                     if (medicament != null) {
-                        Log.d(TAG, "   ✅ Médicament trouvé!");
-                        Log.d(TAG, "      - ID: " + medicament.medicamentId);
-                        Log.d(TAG, "      - Nom: " + medicament.nom);
-                        Log.d(TAG, "      - Dosage: " + medicament.dosage);
-
-                        // Convertir heuresString en List
-                        List<String> heuresDePrise = new ArrayList<>();
-                        if (mp.heuresDePrise != null && !mp.heuresDePrise.isEmpty()) {
-                            heuresDePrise = Arrays.asList(mp.heuresDePrise.split(","));
-                            Log.d(TAG, "      - Heures parsées: " + heuresDePrise.size() + " heures");
-                        }
+                        Log.d(TAG, "   ✅ Médicament trouvé: " + medicament.getNom());
 
                         // Créer l'objet Medication
                         Medication medication = new Medication(
-                                String.valueOf(medicament.medicamentId),
-                                medicament.nom,
-                                medicament.description,
-                                medicament.dosage,
-                                medicament.imageUrl,
+                                medicament.getMedicamentId(),
+                                medicament.getNom(),
+                                medicament.getDescription(),
+                                medicament.getDosage(),
+                                medicament.getImageUrl(),
                                 mp.patientId,
-                                heuresDePrise,
+                                mp.heuresDePrise,  // ✅ Déjà List<String>
                                 mp.stock
                         );
 
                         medications.add(medication);
-                        Log.d(TAG, "   💊 Médicament ajouté à la liste: " + medicament.nom + " (stock: " + mp.stock + ")");
+                        Log.d(TAG, "   💊 Médicament ajouté: " + medicament.getNom() + " (stock: " + mp.stock + ")");
 
                     } else {
-                        Log.e(TAG, "   ❌ PROBLÈME: Médicament NON trouvé avec ID: " + mp.medicamentRefId);
-                        Log.e(TAG, "      Vérification: La table 'medicaments' contient-elle cet ID?");
-
-                        // Debug supplémentaire : lister TOUS les médicaments
-                        List<Medicaments> allMeds = medicamentsDAO.getAllMedicaments();
-                        Log.d(TAG, "      📋 Tous les médicaments dans Room:");
-                        for (Medicaments m : allMeds) {
-                            Log.d(TAG, "         - ID: " + m.medicamentId + ", Nom: " + m.nom);
-                        }
+                        Log.e(TAG, "   ❌ Médicament NON trouvé avec ID: " + mp.medicamentId);
                     }
                 }
 
-                Log.d(TAG, "");
                 Log.d(TAG, "═══════════════════════════════════════");
-                Log.d(TAG, "📊 RÉSUMÉ FINAL:");
-                Log.d(TAG, "   Associations trouvées: " + medicamentPatients.size());
-                Log.d(TAG, "   Médicaments chargés: " + medications.size());
+                Log.d(TAG, "📊 RÉSUMÉ: " + medications.size() + " médicaments chargés");
                 Log.d(TAG, "═══════════════════════════════════════");
-
-                if (medications.isEmpty()) {
-                    Log.e(TAG, "❌ ÉCHEC: Aucun médicament chargé malgré " + medicamentPatients.size() + " associations!");
-                } else {
-                    Log.d(TAG, "✅ SUCCÈS: " + medications.size() + " médicaments chargés");
-                }
 
                 listener.onSuccess(medications);
 
             } catch (Exception e) {
-                Log.e(TAG, "═══════════════════════════════════════");
-                Log.e(TAG, "❌ ERREUR CRITIQUE lors du chargement Room");
-                Log.e(TAG, "Message: " + e.getMessage());
-                Log.e(TAG, "═══════════════════════════════════════");
+                Log.e(TAG, "❌ ERREUR CRITIQUE lors du chargement Room", e);
                 e.printStackTrace();
                 listener.onError("Erreur de lecture du cache local: " + e.getMessage());
             }
@@ -418,13 +356,11 @@ public class MedicationCacheRepository {
     // ═══════════════════════════════════════════════════════════════
 
     /**
-     * Enregistrer la prise d'un médicament
-     * Sauvegarde dans Firebase ET Room
+     * ✅ VERSION STRING : Enregistrer la prise avec String ID
      */
     public void enregistrerPriseMedicament(Medication medication, OnMedicationTakenListener listener) {
         Log.d(TAG, "💊 Enregistrement de la prise: " + medication.getNom());
 
-        // Générer l'ID de la prise
         String priseId = genererPriseId();
         long timestampActuel = System.currentTimeMillis();
 
@@ -443,18 +379,15 @@ public class MedicationCacheRepository {
                     .set(priseData)
                     .addOnSuccessListener(aVoid -> {
                         Log.d(TAG, "✅ Prise enregistrée dans Firebase");
-                        // Décrémenter le stock dans Firebase
                         decrementerStockFirebase(medication, listener);
                     })
                     .addOnFailureListener(e -> {
                         Log.e(TAG, "❌ Erreur Firebase, sauvegarde locale uniquement", e);
-                        // Même si Firebase échoue, sauvegarder localement
                         sauvegarderPriseLocalement(medication, priseId, timestampActuel);
                         decrementerStockRoom(medication);
                         listener.onSuccess();
                     });
         } else {
-            // Pas d'internet : sauvegarder uniquement localement
             Log.d(TAG, "📴 Pas d'internet, sauvegarde locale uniquement");
             sauvegarderPriseLocalement(medication, priseId, timestampActuel);
             decrementerStockRoom(medication);
@@ -463,19 +396,18 @@ public class MedicationCacheRepository {
     }
 
     /**
-     * Sauvegarder la prise dans Room
+     * ✅ VERSION STRING : Sauvegarder la prise dans Room
      */
     private void sauvegarderPriseLocalement(Medication medication, String priseId, long timestamp) {
         executorService.execute(() -> {
             try {
-                long medicamentIdLong = generateNumericId(medication.getMedicamentId());
-
-                HistoriquePrise prise = new HistoriquePrise();
-                prise.priseId = timestamp;
-                prise.medicamentId = medicamentIdLong;
-                prise.patientId = medication.getPatientId();
-                prise.heureReelle = timestamp;
-                prise.statut = "PRIS";
+                HistoriquePrise prise = new HistoriquePrise(
+                        medication.getMedicamentId(),  // ✅ String directement
+                        medication.getPatientId(),
+                        timestamp,
+                        timestamp,
+                        "PRIS"
+                );
 
                 historiquePriseDAO.insert(prise);
                 Log.d(TAG, "💾 Prise sauvegardée dans Room");
@@ -490,7 +422,7 @@ public class MedicationCacheRepository {
      */
     private void decrementerStockFirebase(Medication medication, OnMedicationTakenListener listener) {
         if (medication.getMedicamentPatientId() == null) {
-            Log.e(TAG, "❌ medicamentPatientId null, impossible de décrémenter");
+            Log.e(TAG, "❌ medicamentPatientId null");
             listener.onError("Erreur: ID du médicament manquant");
             return;
         }
@@ -500,29 +432,26 @@ public class MedicationCacheRepository {
                 .update("stock", medication.getStock() - 1)
                 .addOnSuccessListener(aVoid -> {
                     Log.d(TAG, "✅ Stock décrémenté dans Firebase");
-                    // Aussi décrémenter dans Room
                     decrementerStockRoom(medication);
                     listener.onSuccess();
                 })
                 .addOnFailureListener(e -> {
                     Log.e(TAG, "❌ Erreur décrémentation Firebase", e);
-                    // Même si Firebase échoue, décrémenter localement
                     decrementerStockRoom(medication);
                     listener.onSuccess();
                 });
     }
 
     /**
-     * Décrémenter le stock dans Room
+     * ✅ VERSION STRING : Décrémenter le stock dans Room
      */
     private void decrementerStockRoom(Medication medication) {
         executorService.execute(() -> {
             try {
-                long medicamentIdLong = generateNumericId(medication.getMedicamentId());
                 List<MedicamentPatient> mps = medicamentPatientDAO.getMedicamentsForPatient(medication.getPatientId());
 
                 for (MedicamentPatient mp : mps) {
-                    if (mp.medicamentRefId == medicamentIdLong) {
+                    if (mp.medicamentId.equals(medication.getMedicamentId())) {  // ✅ String comparison
                         mp.stock = mp.stock - 1;
                         medicamentPatientDAO.update(mp);
                         Log.d(TAG, "💾 Stock décrémenté dans Room: " + mp.stock);
@@ -557,66 +486,5 @@ public class MedicationCacheRepository {
     private String genererPriseId() {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss", Locale.getDefault());
         return "prise_" + sdf.format(new Date());
-    }
-    /**
-     * Convertir un ID String Firebase en ID numérique pour Room
-     *
-     * CONTEXTE :
-     * - Firebase stocke les IDs comme des Strings : "1", "med_123", "abc456"
-     * - Room nécessite des IDs numériques de type long
-     *
-     * STRATÉGIE DE CONVERSION :
-     * 1. Si l'ID est déjà un nombre pur → Le convertir directement
-     * 2. Si l'ID contient des lettres → Extraire uniquement les chiffres
-     * 3. Si aucun chiffre → Utiliser le hashCode (identifiant unique calculé)
-     *
-     * EXEMPLES :
-     * - "123" → 123
-     * - "med_456" → 456
-     * - "abc789def" → 789
-     * - "medication" → hashCode (ex: 1234567890)
-     *
-     * @param firebaseId L'ID String venant de Firebase
-     * @return Un ID numérique (long) compatible avec Room
-     */
-    private long generateNumericId(String firebaseId) {
-        // Vérification de sécurité : ID null ou vide
-        if (firebaseId == null || firebaseId.isEmpty()) {
-            Log.w(TAG, "⚠️ generateNumericId: ID Firebase null ou vide, retour 0");
-            return 0;
-        }
-
-        try {
-            // TENTATIVE 1 : Essayer de convertir directement en nombre
-            // Fonctionne pour : "1", "123", "456789"
-            long directId = Long.parseLong(firebaseId);
-            Log.d(TAG, "✅ ID converti directement: " + firebaseId + " → " + directId);
-            return directId;
-
-        } catch (NumberFormatException e) {
-            // L'ID contient des caractères non-numériques
-
-            // TENTATIVE 2 : Extraire uniquement les chiffres
-            // "med_123" → "123"
-            // "abc456def" → "456"
-            String numbersOnly = firebaseId.replaceAll("[^0-9]", "");
-
-            if (!numbersOnly.isEmpty()) {
-                try {
-                    long extractedId = Long.parseLong(numbersOnly);
-                    Log.d(TAG, "✅ Chiffres extraits: " + firebaseId + " → " + extractedId);
-                    return extractedId;
-                } catch (NumberFormatException ex) {
-                    // Cas très rare : trop de chiffres (dépassement)
-                    Log.w(TAG, "⚠️ Nombre extrait trop grand, utilisation du hashCode");
-                }
-            }
-
-            // TENTATIVE 3 : Utiliser le hashCode comme fallback
-            // Garantit un ID unique basé sur le contenu du String
-            long hashId = Math.abs(firebaseId.hashCode());
-            Log.d(TAG, "✅ Utilisation hashCode: " + firebaseId + " → " + hashId);
-            return hashId;
-        }
     }
 }

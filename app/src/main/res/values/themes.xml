@@ -1,5 +1,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- ============================================ -->
+    <!-- THÈME DE BASE -->
+    <!-- ============================================ -->
     <style name="Base.Theme.Eldra" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Couleurs primaires (votre projet) -->
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@android:color/white</item>
         <item name="colorSecondary">@color/secondary</item>
@@ -7,5 +11,35 @@
         <item name="android:statusBarColor" tools:targetApi="l">@color/primary_dark</item>
     </style>
 
+    <!-- ============================================ -->
+    <!-- THÈME PRINCIPAL DE L'APPLICATION -->
+    <!-- ============================================ -->
     <style name="Theme.Eldra" parent="Base.Theme.Eldra" />
+
+    <!-- ============================================ -->
+    <!-- THÈME POUR LES DIALOGS (projet de l'amie) -->
+    <!-- ============================================ -->
+    <style name="Theme.Eldra.Dialog" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="android:windowMinWidthMajor">95%</item>
+        <item name="android:windowMinWidthMinor">95%</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <!-- ============================================ -->
+    <!-- THÈME FULLSCREEN (scan code-barres) -->
+    <!-- ============================================ -->
+    <style name="Theme.Eldra.Fullscreen" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <!-- ============================================ -->
+    <!-- THÈME ZXING (scan code-barres) -->
+    <!-- ============================================ -->
+    <style name="zxing_CaptureTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@color/black</item>
+    </style>
+
 </resources>
