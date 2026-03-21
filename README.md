@@ -1,11 +1,9 @@
-
-
+<div align="center">
 <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white"/>
 <img src="https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
 <img src="https://img.shields.io/badge/Backend-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black"/>
 <img src="https://img.shields.io/badge/Architecture-MVVM-6200EE?style=for-the-badge"/>
 <img src="https://img.shields.io/badge/Status-Completed-success?style=for-the-badge"/>
-
 # 💊 Eldra
 ### Medication Management Mobile App for the Elderly
 
@@ -146,9 +144,9 @@ The app follows the **MVVM (Model-View-ViewModel)** pattern with a clean layered
 
 ## 🎬 Demo
 
-https://github.com/douae-ba/eldra/raw/main/Media1.mp4
+https://github.com/douae-ba/eldra/raw/main/doc/Media1.mp4
 
-https://github.com/douae-ba/eldra/raw/main/Media2.mp4
+https://github.com/douae-ba/eldra/raw/main/doc/Media2.mp4
 
 > 💡 If the videos don't play inline, click the links above to download and watch them, or browse them directly in the repository.
 
