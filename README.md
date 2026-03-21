@@ -4,6 +4,8 @@
 <img src="https://img.shields.io/badge/Backend-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black"/>
 <img src="https://img.shields.io/badge/Architecture-MVVM-6200EE?style=for-the-badge"/>
 <img src="https://img.shields.io/badge/Status-Completed-success?style=for-the-badge"/>
+   <br/>
+
 # 💊 Eldra
 ### Medication Management Mobile App for the Elderly
 
