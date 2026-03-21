@@ -1,4 +1,4 @@
-<img width="326" height="554" alt="image" src="https://github.com/user-attachments/assets/a22d3475-5bb1-4f4f-9938-1fbe7aa974c2" /><div align="center">
+
 
 <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white"/>
 <img src="https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
