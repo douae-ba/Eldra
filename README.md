@@ -146,10 +146,8 @@ The app follows the **MVVM (Model-View-ViewModel)** pattern with a clean layered
 
 ## 🎬 Demo
 
-https://github.com/douae-ba/eldra/main/doc/Media1.mp4
-
-https://github.com/douae-ba/eldra/main/doc/Media2.mp4
-
+<video src="https://github.com/douae-ba/eldra/raw/main/doc/M%C3%A9dia1.mp4" controls width="100%"></video>
+<video src="https://github.com/douae-ba/eldra/raw/main/doc/M%C3%A9dia2.mp4" controls width="100%"></video>
 > 💡 If the videos don't play inline, click the links above to download and watch them, or browse them directly in the repository.
 
 ---
@@ -158,7 +156,7 @@ https://github.com/douae-ba/eldra/main/doc/Media2.mp4
 
 The full project report (conception, architecture, UML diagrams, UI screenshots) is available here:
 
-📥 **[Download Report (PDF)](./Rapport.pdf)**
+📥 [View Report on GitHub](https://github.com/douae-ba/eldra/blob/main/doc/Rapport.pdf) &nbsp;|&nbsp; 📥 [Download Report (PDF)](https://github.com/douae-ba/eldra/raw/main/doc/Rapport.pdf)
 
 ---
 
